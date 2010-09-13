@@ -25,3 +25,24 @@ Now we can start up Trinidad with the right options:
 <pre>
   $ trinidad --ssl --config
 </pre>
+
+h3. Adding more configuration options
+
+Tomcat has a bunch of configuration options you can use with ssl connectors, these options are documented here:
+
+  http://tomcat.apache.org/tomcat-6.0-doc/ssl-howto.html
+
+To enable further options in Trinidad's ssl connection just add it in the yaml file under the :ssl option, for instance:
+
+<pre>
+  ---
+  :ssl:
+    #default options
+    :port: 8443
+    :keystore: ssl/keystore
+    :keystorePass: waduswadus
+
+   #custom options
+   :minSpareThreads: 5
+   :maxSpareThreads: 75
+</pre>
