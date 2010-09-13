@@ -47,7 +47,7 @@ To enable further options in Trinidad's ssl connection just add it in the yaml f
     :maxSpareThreads: 75
 </pre>
 
-h3. Using certificate and key files rather than a keystore
+<h3 id="crt">Using certificate and key files rather than a keystore</h3>
 
 It's also allowed to use a certificate and a key files to configure the SSL connection rather than a keystore. To do this we have to add the options ??SSLCertificateFile?? and ??SSLCertificateKeyFile?? to our ssl configuration:
 
