@@ -6,7 +6,7 @@ We can use the option ??--ssl?? when trinidad starts up. The default port is 844
   $ trinidad --ssl [PORT]
 </pre>
 
-Using this option the server uses a certificate that it's previously generated. We can tell the server to use our own certificate using the Trinidad's configuration file.
+Using this option the server uses a keystore that it's previously generated. We can tell the server to use our own keystore using the Trinidad's configuration file.
 
 Into the yaml file ??config/tomcat.yml?? we can add these options:
 
@@ -45,4 +45,17 @@ To enable further options in Trinidad's ssl connection just add it in the yaml f
     #custom options
     :minSpareThreads: 5
     :maxSpareThreads: 75
+</pre>
+
+h3. Using certificate and key files rather than a keystore
+
+It's also allowed to use a certificate and a key files to configure the SSL connection rather than a keystore. To do this we have to add the options ??SSLCertificateFile?? and ??SSLCertificateKeyFile?? to our ssl configuration:
+
+<pre>
+  ---
+  ssl:
+    port: 8443
+
+    SSLCertificateFile: /usr/local/ssl/server.crt
+    SSLCertificateKeyFile: /usr/local/ssl/server.pem
 </pre>
