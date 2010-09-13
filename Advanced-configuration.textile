@@ -1,4 +1,4 @@
-Trinidad can be configured through a Yaml file. This section describes further options you can add to this file.
+Trinidad can be configured through a Yaml file using the param --config when you run the server. This section describes further options you can add to this file.
 
 h2. Server options
 
