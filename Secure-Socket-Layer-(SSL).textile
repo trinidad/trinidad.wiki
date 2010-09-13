@@ -42,7 +42,7 @@ To enable further options in Trinidad's ssl connection just add it in the yaml f
     :keystore: ssl/keystore
     :keystorePass: waduswadus
 
-   #custom options
-   :minSpareThreads: 5
-   :maxSpareThreads: 75
+    #custom options
+    :minSpareThreads: 5
+    :maxSpareThreads: 75
 </pre>
