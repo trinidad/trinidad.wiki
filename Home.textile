@@ -2,6 +2,7 @@ Trinidad allows you to run rails or rack compatible applications within an embed
 
 h3. Further configuration
 * "Advanced configuration":http://wiki.github.com/calavera/trinidad/advanced-configuration
+* "Http connector configuration":http://wiki.github.com/calavera/trinidad/http-connector-configuration
 * "Ajp connector configuration":http://wiki.github.com/calavera/trinidad/ajp-configuration
 * "Ssl connector configuration":http://wiki.github.com/calavera/trinidad/secure-socket-layer-ssl
 
