@@ -19,7 +19,7 @@ or it can take a hash with several configuration options if we specify it in the
 
 All the available options are listed here in the "Tomcat's reference page":http://tomcat.apache.org/tomcat-5.5-doc/config/ajp.html
 
-h2. Configuring Apache load balancing with Trinidad
+<h2 id="load_balancing"> Configuring Apache load balancing with Trinidad</h2>
 
 First we have to ensure all the apache modules that we need are loaded:
 
