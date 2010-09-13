@@ -2,8 +2,7 @@ From version 0.8.0 Trinidad allows to extend the Tomcat server and the web apps 
 
 There are three extension points into Trinidad. The first one is the Tomcat server, that allow us to add global configuration options. In order to extend the server, the plugin must contain a class that extends of Trinidad::Extensions::ServerExtension and must be included into the Trinidad::Extensions module. This class should implement the method _configure_ like the example shows:
 
-<pre><code>
-module Trinidad
+<pre><code>module Trinidad
   module Extensions
     class GlobalConfigurationServerExtension < ServerExtension
        def configure(tomcat)
@@ -18,8 +17,7 @@ The parameter _tomcat_ is a helper class that allows to access to the catalina S
 
 The second extension point is the application's context. In this case instead of extend ServerExtension we'll need to extend WebAppExtension and the configure method will get the application context as the second parameter like the example shows:
 
-<pre><code>
-module Trinidad
+<pre><code>module Trinidad
   module Extensions
     class DbpoolWebAppExtension < WebAppExtension
        def configure(tomcat, app_context)
@@ -34,8 +32,7 @@ A real example of an application context extension can be found in the "database
 
 The third extension point is the command line parser. Some extensions can also be loaded from the command line. To allow this you can create an extension of the command line. In this case we'll need to extend the class OptionsExtension and override the configure method that gets two arguments, the parser and the default options, so we could add more arguments in the parser and fill the default options when those arguments will be present:
 
-<pre><code>
-module Trinidad
+<pre><code>module Trinidad
   module Extensions
     class FooOptionsExtension < OptionsExtension
        def configure(parser, default_options)
@@ -50,6 +47,4 @@ end
 
 To enable a command line extension we'll need to load it first. To do it we need to specify the option _load_ with the name of the extension and after that write our extended options like this example shows:
 
-<pre><code>
-  $ jruby -S trinidad --load foo --bar
-</code></pre>
+<pre><code>$ jruby -S trinidad --load foo --bar</code></pre>
