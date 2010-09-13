@@ -1,0 +1,40 @@
+Trinidad can be configured through a Yaml file. This section describes further options you can add to this file.
+
+h2. Server options
+
+:port                             => port where Trinidad will run
+:jruby_min_runtimes    => jruby minimum runtimes
+:jruby_max_runtimes   => jruby maximum runtimes
+:ajp                               => options to configure Ajp connector
+
+h2. Application options
+
+:environment            => global environment that every rails application will use
+:libs_dir                    => directory where Trinidad will look for jar files
+:classes_dir              => directory where Trinidad will look for java classes
+:default_web_xml     => default web.xml file that every application will use
+:context_path           => server path where the application is located
+:web_app_dir           => system directory where the application is located
+:rackup                     => system path to the rackup file, it must be relative the the web_app_dir
+:public                      => system path the the public directory, it must be relative to the web_app_dir
+:ssl                           => options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
+:web_apps               => option to configure multiple rails applications to work within the same Tomcat
+
+h3. How to run several Rails applications within the same Tomcat
+
+The :web_apps option allows us to configure several Rails applications within the same Tomcat container. We must create a section under this option by each application we want to configure and override the configuration options that we need.
+
+If the option :context_path is not present it takes the key of the section as the context path but if the key of that section is :default the context path with be "/". Following there is an example of how to configure two applications:
+
+<pre><code>
+---
+  :environment: 'production'               # global environment for each application
+  :web_apps:
+    :default:                                         # context path is '/'
+      :web_app_dir: 'rails_apps/mock'
+    :mock1:                                         # context path is '/mock1'
+      :web_app_dir: 'rails_apps/mock1'
+    :mock2:
+      :web_app_dir: 'rails_apps/mock2'
+      :context_path: '/mock2'
+</code></pre>
