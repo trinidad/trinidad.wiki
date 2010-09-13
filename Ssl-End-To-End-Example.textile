@@ -19,6 +19,7 @@ The following example details a way to create an SSL certificate and configure T
 *** @openssl rsa -in server.key.org -out server.key@
 ** Create certificate signing request (CSR) named @server.csr@
 *** @openssl req -new -key server.key -out server.csr@
+*** You will be asked a series of questions, most important is to set your fully qualified domain name (FQDN) for your app in the Common Name / First Last Name field i.e. @www.mydomain.com@
 ** Signing CSR
 *** At this point you will need to have your Certificate Authority (CA) sign the CSR.  If you do not already have a CA you may consider having a 3rd party CA that is already installed in your users browser do this for you.  The point of a CA signing the CSR is to enable you users browsers to automatically trust your certificate.  If you certificate is not trusted then your users browsers will display warnings and possible errors.
 *** You should receive back a Certificate named something like @cert.cer@
@@ -32,3 +33,19 @@ openssl pkcs12 -export -in cert.cer -inkey server.key \
                        -caname root -chain
 </pre>
 ** Configure Trinidad
+*** You will need to setup a configuration file for trinidad
+*** Name it something like @trinidad.yml@
+*** Include the following configuration
+*** <pre>
+---
+  port: 3000
+  ssl:
+    port: 8443
+    keystore: keystore.p12
+    keystorePass: password
+    keystoreType: pkcs12
+</pre>
+*** The @keystore@ entry will likely be updated to allow @keystoreFile@ in the future.  Right now @keystoreFile@ does not work.
+*** Start up your app the usual way @jruby -S trinidad --config trinidad.yml
+*** You will likely need to add logic to your application to support automatically redirecting from SSL to non-SSL pages.
+*** Your SSL app should be available at @https://www.mydomain.com:8443@
