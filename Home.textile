@@ -5,6 +5,7 @@ h3. Further configuration
 * "Http connector configuration":http://wiki.github.com/calavera/trinidad/http-connector-configuration
 * "Ajp connector configuration":http://wiki.github.com/calavera/trinidad/ajp-configuration
 * "Ssl connector configuration":http://wiki.github.com/calavera/trinidad/secure-socket-layer-ssl
+* "Ssl end-to-end example":http://wiki.github.com/calavera/trinidad/ssl-example
 
 h3. Howtos
 * "Apache load balancing with Trinidad":http://wiki.github.com/calavera/trinidad/ajp-configuration#load_balancing
