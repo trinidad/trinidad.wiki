@@ -1,1 +1,1 @@
-Trinidad allows you to run a rails or rackup application within an embedded Apache Tomcat. The server works ala Mongrel/Webrick and allows you to run applications without create war files. 
+Trinidad allows you to run rails or rack compatible applications within an embedded Apache Tomcat. The server works ala Mongrel/Webrick and allows you to run applications without create war files. 
