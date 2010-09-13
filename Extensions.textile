@@ -1,0 +1,33 @@
+From version 0.8.0 Trinidad allows to extend the Tomcat server and the web apps context with plugins. These plugins must be packed as gems and must be called with the name "trinidad_NAME_OF_THE_EXTENSION_extension", for instance, trinidad_mysql_dbpool_extension, using always underscore rather than dashes.
+
+There are two extension points into Trinidad. The first one is the Tomcat server, that allow us to add global configuration options. In order to extend the server, the plugin must contain a class that extends of Trinidad::Extensions::ServerExtension and must be included into the Trinidad::Extensions module. This class should implement the method _configure_ like the example shows:
+
+<pre><code>
+module Trinidad
+  module Extensions
+    class GlobalConfigurationServerExtension < ServerExtension
+       def configure(tomcat)
+         ...
+       end
+    end
+  end
+end
+</code></pre>
+
+The parameter _tomcat_ is a helper class that allows to access to the catalina ServerContext class (server) and the ServiceContext class (service).
+
+The second extension point is the application's context. In this case instead of extend ServerExtension we'll need to extend WebAppExtension and the configure method will get the application context as the second parameter like the example shows:
+
+<pre><code>
+module Trinidad
+  module Extensions
+    class DbpoolWebAppExtension < WebAppExtension
+       def configure(tomcat, app_context)
+         ...
+       end
+    end
+  end
+end
+</code></pre>
+
+A real example of an application context extension can be found in the "database connection pool extension":http://github.com/calavera/trinidad-dbpool.
