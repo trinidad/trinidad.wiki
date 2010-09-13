@@ -27,8 +27,7 @@ To run a Rails application as threadsafe you just need to configure your applica
 
 and set the maximum number of runtimes for Trinidad to 1, i.e:
 
-<pre><code>
----
+<pre><code>---
   jruby_max_runtimes: 1
 </code></pre>
 
@@ -40,8 +39,7 @@ If the option :context_path is not present it takes the key of the section as th
 
 Following there is an example of how to configure two applications:
 
-<pre><code>
----
+<pre><code>---
   :environment: 'production'               # global environment for each application
   :web_apps:
     :default:                                         # context path is '/'
