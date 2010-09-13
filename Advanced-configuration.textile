@@ -5,7 +5,7 @@ h2. Server options
 :port                             => port where Trinidad will run
 :jruby_min_runtimes    => jruby minimum runtimes
 :jruby_max_runtimes   => jruby maximum runtimes
-:ajp                               => options to configure Ajp connector
+:ajp                               => options to configure Ajp connector, see [[AJP Configuration]]
 
 h2. Application options
 
