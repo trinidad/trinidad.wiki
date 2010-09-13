@@ -1,0 +1,12 @@
+The following example details a way to create an SSL certificate and configure Trinidad for an intranet environment.  It can easily be modified to fit a public facing scenario.
+
+* Assumptions
+** Using Trinidad for SSL with no front-end webserver
+** Using own Certificate Authority (CA)
+** Tools like @openssl@ and @keytool@ are available
+* Outline
+** Create Private Key
+** Create Certificate Signing Request (CSR)
+** Get CSR Signed
+** Create PKCS12 Keystore
+** Configure Trinidad
