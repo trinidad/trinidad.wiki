@@ -31,6 +31,10 @@ and set the maximum number of runtimes for Trinidad to 1, i.e:
   jruby_max_runtimes: 1
 </code></pre>
 
+there is also a shortcut from the command line to do this. Using the option --threadsafe the options jruby_max_runtimes and jruby_min_runtimes are set to 1 automatically:
+
+<pre><code>$ jruby -S trinidad --threadsafe</code></pre>
+
 <h3 id="several-apps">How to run several Rails applications within the same Tomcat</h3>
 
 The :web_apps option allows us to configure several Rails applications within the same Tomcat container. We must create a section under this option by each application we want to configure and override the configuration options that we need.
