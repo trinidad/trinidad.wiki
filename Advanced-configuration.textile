@@ -20,11 +20,13 @@ h2. Application options
 :ssl                           => options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
 :web_apps               => option to configure multiple rails applications to work within the same Tomcat
 
-h3. How to run several Rails applications within the same Tomcat
+<h3 id="several-apps">How to run several Rails applications within the same Tomcat</h3>
 
 The :web_apps option allows us to configure several Rails applications within the same Tomcat container. We must create a section under this option by each application we want to configure and override the configuration options that we need.
 
-If the option :context_path is not present it takes the key of the section as the context path but if the key of that section is :default the context path with be "/". Following there is an example of how to configure two applications:
+If the option :context_path is not present it takes the key of the section as the context path but if the key of that section is :default the context path with be "/". 
+
+Following there is an example of how to configure two applications:
 
 <pre><code>
 ---
