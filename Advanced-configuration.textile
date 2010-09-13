@@ -20,6 +20,18 @@ h2. Application options
 :public                         => system path the the public directory, it must be relative to the web_app_dir
 :web_apps                  => option to configure multiple rails applications to work within the same Tomcat
 
+<h3 id="threadsafe">How to run a Rails application as threadsafe</h3>
+To run a Rails application as threadsafe you just need to configure your application in the configuration file as threadsafe, i.e:
+
+<pre><code>config.threadsafe!</code></pre>
+
+and set the maximum number of runtimes for Trinidad to 1, i.e:
+
+<pre><code>
+---
+  jruby_max_runtimes: 1
+</code></pre>
+
 <h3 id="several-apps">How to run several Rails applications within the same Tomcat</h3>
 
 The :web_apps option allows us to configure several Rails applications within the same Tomcat container. We must create a section under this option by each application we want to configure and override the configuration options that we need.
