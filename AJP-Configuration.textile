@@ -1,0 +1,50 @@
+h2. Configuration options
+
+To configure the AJP connector we have to enable it with the option --ajp in the command line or adding it in the configuration file. 
+
+This option can take a number as value to specify the port to run on, for instance:
+
+<pre><code>
+jruby -S trinidad --ajp 8099
+</code></pre>
+
+or it can take a hash with several configuration options if we specify it in the configuration file, for instance:
+
+<pre><code>
+---
+  :ajp:
+    :port: 8099
+    :allowTrace: true
+</code></pre>
+
+All the available options are listed here in the "Tomcat's reference page":http://tomcat.apache.org/tomcat-5.5-doc/config/ajp.html
+
+h2. Configuring Apache load balancing with Trinidad
+
+First we have to ensure all the apache modules that we need are loaded:
+
+<pre><code>
+  $ sudo a2enmod proxy_ajp proxy_balancer
+</code></pre>
+
+After that, we have to configure our virtual host to proxy the connections through ajp, this is an actually basic configuration, there are "a lot of resources":http://www.wellho.net/mouth/1939_mod-proxy-ajp-and-mod-proxy-balancer-examples.html about "mod_proxy_balancer":http://httpd.apache.org/docs/2.2/mod/mod_proxy_balancer.html on internet:
+
+<pre><code>
+<Proxy balancer://trini>
+  BalancerMember ajp://127.0.0.1:8009
+  BalancerMember ajp://127.0.0.1:8099
+</Proxy>
+
+ProxyPass / balancer://trini/
+</code></pre>
+
+Notice that I'm using my development machine and that's why the two balancer members have the same ip but different port.
+
+Finally, we have to run two different instances of Trinidad with the ajp option enabled, with the ports we specified in the balancer configuration (8009 is the default one), and different http ports due to I'm running it in my machine:
+
+<pre><code>
+
+$ trinidad --port 3001 --ajp
+$ trinidad --port 3002 --ajp 8099
+
+</code></pre>
