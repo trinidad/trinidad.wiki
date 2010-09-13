@@ -3,22 +3,22 @@ Trinidad can be configured through a Yaml file using the param --config when you
 h2. Server options
 
 :port                             => port where Trinidad will run
-:jruby_min_runtimes    => jruby minimum runtimes
-:jruby_max_runtimes   => jruby maximum runtimes
 :ajp                               => options to configure Ajp connector, see [[AJP Configuration]]
 :ssl                               => options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
 
 h2. Application options
 
-:environment            => global environment that every rails application will use
-:libs_dir                    => directory where Trinidad will look for jar files
-:classes_dir              => directory where Trinidad will look for java classes
-:default_web_xml     => default web.xml file that every application will use
-:context_path           => server path where the application is located
-:web_app_dir           => system directory where the application is located
-:rackup                     => system path to the rackup file, it must be relative the the web_app_dir
-:public                      => system path the the public directory, it must be relative to the web_app_dir
-:web_apps               => option to configure multiple rails applications to work within the same Tomcat
+:environment               => global environment that every rails application will use
+:jruby_min_runtimes    => jruby minimum runtimes
+:jruby_max_runtimes   => jruby maximum runtimes
+:libs_dir                        => directory where Trinidad will look for jar files
+:classes_dir                 => directory where Trinidad will look for java classes
+:default_web_xml        => default web.xml file that every application will use
+:context_path              => server path where the application is located
+:web_app_dir              => system directory where the application is located
+:rackup                        => system path to the rackup file, it must be relative the the web_app_dir
+:public                         => system path the the public directory, it must be relative to the web_app_dir
+:web_apps                  => option to configure multiple rails applications to work within the same Tomcat
 
 <h3 id="several-apps">How to run several Rails applications within the same Tomcat</h3>
 
