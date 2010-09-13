@@ -1,4 +1,8 @@
-Trinidad can be configured through a Yaml file using the param --config when you run the server. This section describes further options you can add to this file.
+Trinidad can be configured through a Yaml file using the param --config when you run the server. This section describes further options you can add to this file. If you don't pass any file name it takes *config/trinidad.yml* by default.
+
+<pre><code>$ jruby -S trinidad --config   # it uses config/trinidad.yml
+$ jruby -S trinidad --config /etc/default/trinidad/config.yml
+</code></pre>
 
 h2. Server options
 
