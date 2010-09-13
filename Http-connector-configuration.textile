@@ -1,0 +1,26 @@
+The Http connector is in charge of passing the incoming requests to the servlet container. It's properly configured by default but this section describes how we can tweak this default configuration adding or modifing parameters.
+
+*WARNING*: Be sure you understand the implications of changing this connector because it can affect your application behaviour and performance seriously. You shoudn't modify it if you are not familiar with Tomcat administration and management.
+
+Into the Trinidad's configuration file we can add a new section to specify the parameters that we want to modify for this connector:
+
+<pre><code>---
+http:
+  allowTrace: true
+  maxKeepAliveRequests: 30000 # milliseconds
+</code></pre>
+
+All the available parameters can be found in the "Tomcat's http reference page":http://tomcat.apache.org/tomcat-6.0-doc/config/http.html.
+
+h2. Enabling Nio connector
+
+Tomcat also provides a Java native Nio connector that can replace the default http connector. To enable it, we just need to add the option **nio** under the new http section:
+
+<pre><code>---
+http:
+  nio: true
+</code></pre>
+
+h2. APR Native connector
+
+Trinidad can also use the Apache Portable Runtime based native library. The process to enable it is the same that any standard Tomcat installation needs. For more information on this connector, please visit the "Tomcat's APR documentation":http://tomcat.apache.org/tomcat-6.0-doc/apr.html.
