@@ -10,7 +10,7 @@ http:
   maxKeepAliveRequests: 30000 # milliseconds
 </code></pre>
 
-All the available parameters can be found in the "Tomcat's http reference page":http://tomcat.apache.org/tomcat-6.0-doc/config/http.html.
+All the available parameters can be found in the "Tomcat's http reference page":http://tomcat.apache.org/tomcat-7.0-doc/config/http.html.
 
 h2. Enabling Nio connector
 
@@ -23,4 +23,4 @@ http:
 
 h2. APR Native connector
 
-Trinidad can also use the Apache Portable Runtime based native library. The process to enable it is the same that any standard Tomcat installation needs. For more information on this connector, please visit the "Tomcat's APR documentation":http://tomcat.apache.org/tomcat-6.0-doc/apr.html.
+Trinidad can also use the Apache Portable Runtime based native library. The process to enable it is the same that any standard Tomcat installation needs. For more information on this connector, please visit the "Tomcat's APR documentation":http://tomcat.apache.org/tomcat-7.0-doc/apr.html.
