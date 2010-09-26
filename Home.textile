@@ -4,7 +4,7 @@ h3. Further configuration
 * "Advanced configuration":http://wiki.github.com/calavera/trinidad/advanced-configuration
 * "Http connector configuration":http://wiki.github.com/calavera/trinidad/http-connector-configuration
 * "Ajp connector configuration":http://wiki.github.com/calavera/trinidad/ajp-configuration
-* "Ssl connector configuration":http://wiki.github.com/calavera/trinidad/secure-socket-layer-ssl
+* "Ssl connector configuration":http://github.com/calavera/trinidad/wiki/Secure-Socket-Layer-(SSL)
 * "Ssl End-To-End Example":http://wiki.github.com/calavera/trinidad/ssl-end-to-end-example
 
 h3. Howtos
