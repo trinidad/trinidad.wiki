@@ -10,6 +10,7 @@ h2. Server options
 :ajp                               => options to configure Ajp connector, see [[AJP Configuration]]
 :ssl                               => options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
 :address                       => server's host name, localhost by default
+:apps_base                   => directory where several application live
 
 h2. Application options
 
