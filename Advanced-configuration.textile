@@ -60,6 +60,18 @@ Following there is an example of how to configure two applications:
       :context_path: '/mock2'
 </code></pre>
 
+*From Trinidad's version 0.9.11* there is an easier way to run several applications using the option _:apps_base_. This option sets the directory where the applications are located and Trinidad loads each one of them automatically. Following the previous example, now, we can create a directories structure like this:
+
+<pre><code>---  web_apps
+         ------ > default
+         ------ > mock1
+         ------ > mock2
+</code></pre>
+
+and Trinidad will load those three applications using the directory names as context paths following the same rules as before:
+
+<pre><code>jruby -S trinidad --apps web_apps</code></pre>
+
 <h2 id="template">Configuration file template</h2>
 
 this configuration file contains all options that can be set, you can use it as a template but probably you are not going to need all of them:
@@ -71,6 +83,7 @@ this configuration file contains all options that can be set, you can use it as 
     port: 3031
   ssl:            # ssl configuration section
     port: 3081
+  apps_base: # directory where several applications are located
 
   # Begin: options that can be overrided into the web_apps section
 
@@ -84,6 +97,7 @@ this configuration file contains all options that can be set, you can use it as 
   web_app_dir: /var/www/rails # system path where the application is located, by default is PWD
   rackup: config.ru # rackup script if you are running a non rails application
   public: public # system path where your public files are located
+  log: log level
 
   # End: options that can be overrided into the web_apps section
 
