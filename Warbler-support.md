@@ -8,7 +8,7 @@ Then we use the `--apps` option to specify where our war file is and Trinidad sh
 
 <pre><code>cp app.war foo/ && trinidad --apps foo</code></pre>
 
-To keep your application log Trinidad explodes the war file into a directory, so the it can be found into `foo/app/log/production.log` for instance.
+To keep your application log Trinidad explodes the war file into a directory, so the it can be found into `foo/app/WEB-INF/log/production.log` for instance.
 
 ## Hot deploy
 
