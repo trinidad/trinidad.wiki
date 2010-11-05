@@ -12,7 +12,7 @@ To keep your application log Trinidad explodes the war file into a directory, so
 
 ## Hot deploy
 
-The hot deploy extension also works with war files, but rather than monitorize a temporary file it keeps the status of the war file. So, if we modify the it with new changes Trinidad should load it again automatically.
+The hot deploy extension also works with war files, but rather than monitorize a temporary file it keeps the status of the war file. So, if we modify it with new changes Trinidad should load the application again automatically.
 
 
 
