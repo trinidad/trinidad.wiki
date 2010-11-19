@@ -1,5 +1,7 @@
 Trinidad allows you to run rails or rack compatible applications within an embedded Apache Tomcat. The server works ala Mongrel/Webrick and allows you to run applications without create war files. 
 
+[[Use cases]]
+
 h3. Further configuration
 * "Advanced configuration":http://wiki.github.com/calavera/trinidad/advanced-configuration
 * "Http connector configuration":http://wiki.github.com/calavera/trinidad/http-connector-configuration
