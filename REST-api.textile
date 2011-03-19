@@ -1,0 +1,41 @@
+This extension adds a REST api to manage the applications deployed on Trinidad. Right now this api just supports xml format.
+
+The entry point for the api is the applications url, for instance, we'll get the list of all applications managed doing a GET to http://example.com/sandox/app.xml:
+
+<pre><code><applications>
+  <application>
+    <name>example</name>
+    <available>true</available>
+    <link href='/sandbox/apps/example/start.xml' rel='start' />
+    <link href='/sandbox/apps/example/stop.xml' rel='stop' />
+    <link href='/sandbox/apps/example/restart.xml' rel='restart' />
+    <context-parameters>
+      <parameter name='jruby.min.runtimes' value='1'></parameter>
+      <parameter name='rails.root' value='/'></parameter>
+      <parameter name='rails.env' value='development'></parameter>
+      <parameter name='jruby.initial.runtimes' value='1'></parameter>
+      <parameter name='jruby.max.runtimes' value='5'></parameter>
+      <parameter name='public.root' value='/public'></parameter>
+    </context-parameters>
+  <application>
+<applications>
+</code></pre>
+
+If we send a POST to the url http://example.com/sandbox/apps/example/stop.xml Trinidad will stop the application "Example" and the flag "available" will be false:
+
+<pre><code><application>
+  <name>example</name>
+  <available>false</available>
+  <link href='/sandbox/apps/example/start.xml' rel='start' />
+  <link href='/sandbox/apps/example/stop.xml' rel='stop' />
+  <link href='/sandbox/apps/example/restart.xml' rel='restart' />
+  <context-parameters>
+    <parameter name='jruby.min.runtimes' value='1'></parameter>
+    <parameter name='rails.root' value='/'></parameter>
+    <parameter name='rails.env' value='development'></parameter>
+    <parameter name='jruby.initial.runtimes' value='1'></parameter>
+    <parameter name='jruby.max.runtimes' value='5'></parameter>
+    <parameter name='public.root' value='/public'></parameter>
+  </context-parameters>
+<application>
+</code></pre>
