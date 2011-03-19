@@ -3,15 +3,15 @@ Trinidad allows you to run rails or rack compatible applications within an embed
 [[Use cases]]
 
 h3. Further configuration
-* "Advanced configuration":http://wiki.github.com/calavera/trinidad/advanced-configuration
-* "Http connector configuration":http://wiki.github.com/calavera/trinidad/http-connector-configuration
-* "Ajp connector configuration":http://wiki.github.com/calavera/trinidad/ajp-configuration
-* "Ssl connector configuration":http://github.com/calavera/trinidad/wiki/Secure-Socket-Layer-(SSL)
-* "Ssl End-To-End Example":http://wiki.github.com/calavera/trinidad/ssl-end-to-end-example
+* "Advanced configuration":http://wiki.github.com/trinidad/trinidad/advanced-configuration
+* "Http connector configuration":http://wiki.github.com/trinidad/trinidad/http-connector-configuration
+* "Ajp connector configuration":http://wiki.github.com/trinidad/trinidad/ajp-configuration
+* "Ssl connector configuration":http://github.com/trinidad/trinidad/wiki/Secure-Socket-Layer-(SSL)
+* "Ssl End-To-End Example":http://wiki.github.com/trinidad/trinidad/ssl-end-to-end-example
 
 h3. Howtos
-* "Apache load balancing with Trinidad":http://wiki.github.com/calavera/trinidad/ajp-configuration#load_balancing
-* "How to write extensions":http://wiki.github.com/calavera/trinidad/extensions
+* "Apache load balancing with Trinidad":http://wiki.github.com/trinidad/trinidad/ajp-configuration#load_balancing
+* "How to write extensions":http://wiki.github.com/trinidad/trinidad/extensions
 
 h3. Extension wikis:
 
