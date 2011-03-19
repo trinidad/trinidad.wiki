@@ -1,6 +1,6 @@
 h1. Capistrano scripts
 
-This assumes you have set up "init-d-scripts":http://wiki.github.com/calavera/trinidad_daemon_extension/initd-scripts.
+This assumes you have set up "init-d-scripts":http://wiki.github.com/trinidad/trinidad/initd-scripts.
 
 Basically, you can use standard capistrano recipes and only override start, stop and restart.
 
