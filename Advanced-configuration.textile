@@ -10,7 +10,7 @@ h2. Server options
 :ajp                               => options to configure Ajp connector, see [[AJP Configuration]]
 :ssl                               => options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
 :address                       => server's host name, localhost by default
-:apps_base                   => directory where several application live
+:apps_base                   => directory where several application live (--apps on cmd line)
 
 h2. Application options
 
@@ -61,7 +61,7 @@ Following there is an example of how to configure two applications:
       :context_path: '/mock2'
 </code></pre>
 
-*From Trinidad's version 0.9.11* there is an easier way to run several applications using the option _:apps_. This option sets the directory where the applications are located and Trinidad loads each one of them automatically. Following the previous example, now, we can create a directories structure like this:
+*From Trinidad's version 0.9.11* there is an easier way to run several applications using the command line option _:apps_ or the config file option 'apps_base'. This option sets the directory where the applications are located and Trinidad loads each one of them automatically. Following the previous example, now, we can create a directories structure like this:
 
 <pre><code>---  web_apps
          ------ > default
