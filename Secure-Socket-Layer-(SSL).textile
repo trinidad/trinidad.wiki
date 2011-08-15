@@ -1,6 +1,6 @@
 There are two ways to enable ssl connections in Trinidad.
 
-We can use the option ??--ssl?? when trinidad starts up. The default port is 8443, but it can also be overrided:
+We can use the option ??--ssl?? when trinidad starts up. The default port is 8443, but it can also be overridden:
 
 <pre>
   $ trinidad --ssl [PORT]
