@@ -111,9 +111,6 @@ this configuration file contains all options that can be set, you can use it as 
     daemon: # example, daemon extension
       pid_file: # pid file
       jvm_args: # additional arguments for the thread that runs the daemon
-     log:  # daemon log properties
-        file: trinidad.log # where the daemon writes its output
-        level: ALL # severity level
 
   web_apps:  # if you are running more than one application or you are using web apps extensions, hotdeploy or dbpool for instance
     default:  # the key is the name and the default path for the application, 'default' means path '/', the path can be changed with the option 'context_path'
