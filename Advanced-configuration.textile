@@ -30,21 +30,12 @@ h2. Application options
 By default, Trinidad loads for your application any Java library packed as a jar file if you leave them in the directory 'lib/jars'. In the same way, it loads any Java class file under the directory 'classes' automatically. These options can be overriden with the parameters `libs_dir` and `classes_dir`.
 
 <h3 id="threadsafe">How to run a Rails application as threadsafe</h3>
-**The latest version of Trinidad autodetect this configuration option based on your rails environment. And you don't need to set any option for Trinidad anymore.**
 
 To run a Rails application as threadsafe you just need to configure your application in the configuration file as threadsafe, i.e:
 
 <pre><code>config.threadsafe!</code></pre>
 
-and set the maximum number of runtimes for Trinidad to 1, i.e:
-
-<pre><code>---
-  jruby_max_runtimes: 1
-</code></pre>
-
-there is also a shortcut from the command line to do this. Using the option --threadsafe the options jruby_max_runtimes and jruby_min_runtimes are set to 1 automatically:
-
-<pre><code>$ jruby -S trinidad --threadsafe</code></pre>
+Then you only need to run Trinidad with that proper environment set.
 
 <h3 id="several-apps">How to run several Rails applications within the same Tomcat</h3>
 
