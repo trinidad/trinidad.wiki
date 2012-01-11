@@ -10,6 +10,10 @@ Then we use the `--apps` option to specify where our war file is and Trinidad sh
 
 To keep your application log Trinidad explodes the war file into a directory, so the it can be found into `foo/app/WEB-INF/log/production.log` for instance.
 
+## Example Warbler + Trinidad
+
+An example of using warbler to compile a jar with trinidad can be found here: https://github.com/nicksieger/warbler-demos/tree/master/littleapp
+
 ## Hot deploy
 
 The hot deploy extension also works with war files, but rather than monitorize a temporary file it keeps the status of the war file. So, if we modify it with new changes Trinidad should load the application again automatically.
