@@ -5,4 +5,4 @@
 * Logging, enhance the Trinidad's logging system: http://github.com/trinidad/trinidad_logging_extension
 * Lifecycle, application and server lifecycle management: http://github.com/trinidad/trinidad_lifecycle_extension
 * Scheduler, based on Quartz: http://github.com/trinidad/trinidad_scheduler_extension
-* Threaded Resque, runs Resque works in threads: https://github.com/carlhoerberg/trinidad_threaded_resque_extension
+* Threaded Resque, runs Resque workers in threads: https://github.com/carlhoerberg/trinidad_threaded_resque_extension
