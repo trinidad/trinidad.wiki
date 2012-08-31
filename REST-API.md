@@ -1,7 +1,7 @@
 This extension adds a REST API to manage applications deployed. 
 Right now the API only supports XML format.
 
-The entry point is the applications URL, we'll get the list of all applications managed doing a **GET** to *http://example.com/sandox/apps.xml*:
+The entry point is the applications URL, we'll get the list of all applications managed doing a **GET** to `http://example.com/sandox/apps.xml`:
 ```
 <applications>
   <application>
@@ -22,7 +22,7 @@ The entry point is the applications URL, we'll get the list of all applications 
 <applications>
 ```
 
-If we send a **POST** to *http://example.com/sandbox/apps/example/stop.xml* Trinidad will stop the application "Example" thus changing the "available" state:
+If we send a **POST** to `http://example.com/sandbox/apps/example/stop.xml` Trinidad will stop the application "Example" thus changing the "available" state:
 ```
 <application>
   <name>example</name>
