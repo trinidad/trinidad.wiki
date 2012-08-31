@@ -1,15 +1,17 @@
-h1. Init-d scripts with start-stop-daemon for debian-like linux systems
+# init-d (daemon) scripts for debian-like linux systems
 
-To manage trinidad with start-stop-daemon you need to have an executable in your path. I put this in /usr/bin/trinidad. In future releases a binfile in your gems bin might be better. Path to your jruby installation might vary.
+**This guide is outdated, we recommend generating a init.d script on your Linux (Unix) machine using the [trinidad_init_services](https://github.com/trinidad/trinidad_init_services) gem !**
 
-<pre>
+To manage Trinidad as a start-stop-daemon you need to have an executable in your path. I put this in */usr/bin/trinidad*. In future releases a binfile in your gems bin might be better. Path to your jruby installation might vary.
+
+```
 #!/bin/sh
 /usr/local/jruby/bin/jruby -S trinidad $@ > /dev/null 2>&1
-</pre>
+```
 
-Then the following init.d script (/etc/init.d/trinidad)
+Then the following init.d script (*/etc/init.d/trinidad*)
 
-<pre>
+```
 #!/bin/sh
 
 set -e
@@ -55,11 +57,11 @@ case "$1" in
 esac
 
 exit 0
-</pre>
+```
 
 A trinidad config file is needed, modify for your app:
 
-<pre>
+```
 ---
   environment: production
   jruby_max_runtimes: 1
@@ -68,4 +70,4 @@ A trinidad config file is needed, modify for your app:
   extensions:
     daemon:
       pid_file: /var/run/app/trinidad.pid
-</pre>
+```
