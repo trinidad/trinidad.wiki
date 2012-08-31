@@ -1,5 +1,8 @@
 If you've built a [Trinidad](https://github.com/trinidad/trinidad) extension or use one that's missing here - feel free to add it at the end of this list so others can possibly find it. 
 
+Due the extension naming convention it's pretty easy to check for released gems, try: 
+https://rubygems.org/search?query=trinidad_%25_extension
+
 * Database Connection Pooling: http://github.com/trinidad/trinidad_dbpool_extension
 * Daemonize Trinidad, based on Akuma: http://github.com/trinidad/trinidad_daemon_extension
 * Init Services (for Unix and Windows), based on Commons Daemon: http://github.com/trinidad/trinidad_init_services
