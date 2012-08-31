@@ -15,7 +15,7 @@ h3. Extension wikis:
 
     * "Init-d-scripts for Linux systems":http://github.com/trinidad/trinidad/wiki/init.d-scripts
     * "Deploy applications with Capistrano":http://wiki.github.com/trinidad/trinidad/capistrano
-    * "Trinidad REST Api":https://github.com/trinidad/trinidad/wiki/REST-api
-    * "Available extensions":https://github.com/trinidad/trinidad/wiki/Available-extensions
+    * "Trinidad REST API":https://github.com/trinidad/trinidad/wiki/REST-API
+    * "Available Extensions":https://github.com/trinidad/trinidad/wiki/available-extensions
 
   *[[Testimonials]]*
