@@ -1,8 +1,9 @@
-This extension adds a REST api to manage the applications deployed on Trinidad. Right now this api just supports xml format.
+This extension adds a REST API to manage applications deployed. 
+Right now the API only supports XML format.
 
-The entry point for the api is the applications url, for instance, we'll get the list of all applications managed doing a GET to http://example.com/sandox/app.xml:
-
-<pre><code><applications>
+The entry point is the applications URL, we'll get the list of all applications managed doing a **GET** to *http://example.com/sandox/apps.xml*:
+```
+<applications>
   <application>
     <name>example</name>
     <available>true</available>
@@ -19,11 +20,11 @@ The entry point for the api is the applications url, for instance, we'll get the
     </context-parameters>
   <application>
 <applications>
-</code></pre>
+```
 
-If we send a POST to the url http://example.com/sandbox/apps/example/stop.xml Trinidad will stop the application "Example" and the flag "available" will be false:
-
-<pre><code><application>
+If we send a **POST** to *http://example.com/sandbox/apps/example/stop.xml* Trinidad will stop the application "Example" thus changing the "available" state:
+```
+<application>
   <name>example</name>
   <available>false</available>
   <link href='/sandbox/apps/example/start.xml' rel='start' />
@@ -38,4 +39,4 @@ If we send a POST to the url http://example.com/sandbox/apps/example/stop.xml Tr
     <parameter name='public.root' value='/public'></parameter>
   </context-parameters>
 <application>
-</code></pre>
+```
