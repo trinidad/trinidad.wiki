@@ -54,16 +54,17 @@ http:
 
 ### Enabling NIO
 
-Tomcat also provides a NIO (Non-Blockin) connector that can replace the default BIO (Blocking-IO) HTTP connector. To enable it, add the option **:nio** under the HTTP configuration:
+Tomcat also provides a NIO (Non-Blockin) connector that can replace the default BIO (Blocking-IO) HTTP connector. To enable it, add the option **nio:** under the HTTP configuration.
+
+We do recommend tuning the default connector first before going into NIO as in most cases it does not really have that much of an impact. Reducing a keep-alive timeout is usually the first thing to do to increase IO throughput. NIO might be suitable for those cases where a long keep-alive timeout is desirable and most requests use it heavily.  
+
+You'll also need NIO if you wish to use **Sendfile** (or use APR if you're planning on using it with Apache), sample configuration :
 ```
 ---
 http:
   nio: true
 ```
-
-We do recommend tunning the default connector first before going into NIO as in most cases it does not really have that much of an impact. Reducing a keep-alive timeout is usually the first thing to do to increase IO throughput. BIO might be suitable for those cases where a long keep-alive timeout is desirable and most requests use it heavily. 
-
-http://tomcat.apache.org/tomcat-7.0-doc/config/http.html#NIO_specific_configuration
+All of the above configuration attributes apply to NIO as well but it also supports a few more, please refer to: [NIO Specific Configuration](http://tomcat.apache.org/tomcat-7.0-doc/config/http.html#NIO_specific_configuration)
 
 ### APR Connector
 
