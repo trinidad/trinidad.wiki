@@ -8,7 +8,7 @@ This page tries to describe supported configuration options in a detail.
 ## Server Options
 
 * **:port** - port where Trinidad will run
-* **:http** - options to configure the HTTP connector, see [[HTTP Configuration]]
+* **:http** - options to configure the HTTP connector, see [[HTTP Connector]]
 * **:ssl** - options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
 * **:ajp** - options to configure the AJP connector, see [[AJP Configuration]]
 * **:address** - server's host name (localhost by default)
