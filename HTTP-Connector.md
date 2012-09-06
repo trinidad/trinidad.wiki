@@ -7,8 +7,12 @@ Into the Trinidad's configuration file we can add a new section to specify the p
 ```
 ---
 http:
-  allowTrace: true
-  maxKeepAliveRequests: 30000 # milliseconds
+  acceptCount: 150
+  maxThreads: 500
+  minSpareThreads: 25
+  maxKeepAliveRequests: 200
+  keepAliveTimeout: 2000 # 2s
+  server: "Trinidad"
 ```
 All the available - configurable parameters can be found in [Tomcat's HTTP Connector](http://tomcat.apache.org/tomcat-7.0-doc/config/http.html). Here's a template with defaults :
 
