@@ -7,26 +7,26 @@ This page tries to describe supported configuration options in a detail.
 
 ## Server Options
 
-* **:port** - port where Trinidad will run
-* **:http** - options to configure the HTTP connector, see [[HTTP Connector]]
-* **:ssl** - options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
-* **:ajp** - options to configure the AJP connector, see [[AJP Configuration]]
-* **:address** - server's host name (localhost by default)
-* **:apps_base** - directory where several application live (`--apps` on command line)
+* **port** - port where Trinidad will run
+* **http** - options to configure the HTTP connector, see [[HTTP Connector]]
+* **ssl** - options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
+* **ajp** - options to configure the AJP connector, see [[AJP Configuration]]
+* **address** - server's host name (localhost by default)
+* **apps_base** - directory where several application live (`--apps` on command line)
 
 ## Application Options
 
-* **:environment** - global environment that every deployed Rack (Rails) application will use (unless overiden by the concrete app configuration)
-* **:jruby_min_runtimes** - minimum (J)Ruby runtimes to create, runtimes will be pooled as requests come in (for more predictable request times consider setting the min to the same value as max - ensuring multiple application runtimes are booted up front when the server starts)
-* **:jruby_max_runtimes** - maximum Ruby runtimes allowed to be created (set to min and max to 1 if your application is thread-safe, for a Rails app setting `config.threadsafe!` is detected)
-* **:context_path** - server URL path where the application is located e.g. "/app1"
-* **:web_app_dir** - directory where the application is located (assuming a single application to be run)
-* **:rackup** - system path to the rackup (*config.ru*) file, it must be relative to the **:web_app_dir**
-* **:public** - system path the the public directory, assumed to be relative to **:web_app_dir**
-* **:web_apps** - option to configure multiple web applications located in the same parent directory
-* **:default_web_xml** - default *web.xml* JavaEE deployment descriptor that every application will use
-* **:libs_dir** - directory where Trinidad will look for Java .jar archives (*lib* by default)
-* **:classes_dir** - directory where Trinidad will look for compiled Java classes (*lib/classes* by default)
+* **environment** - global environment that every deployed Rack (Rails) application will use (unless overiden by the concrete app configuration)
+* **jruby_min_runtimes** - minimum (J)Ruby runtimes to create, runtimes will be pooled as requests come in (for more predictable request times consider setting the min to the same value as max - ensuring multiple application runtimes are booted up front when the server starts)
+* **jruby_max_runtimes** - maximum Ruby runtimes allowed to be created (set to min and max to 1 if your application is thread-safe, for a Rails app setting `config.threadsafe!` is detected)
+* **context_path** - server URL path where the application is located e.g. "/app1"
+* **web_app_dir** - directory where the application is located (assuming a single application to be run)
+* **rackup** - system path to the rackup (*config.ru*) file, it must be relative to the **web_app_dir**
+* **public** - system path the the public directory, assumed to be relative to **web_app_dir**
+* **web_apps** - option to configure multiple web applications located in the same parent directory
+* **default_web_xml** - default *web.xml* JavaEE deployment descriptor that every application will use
+* **libs_dir** - directory where Trinidad will look for Java .jar archives (*lib* by default)
+* **classes_dir** - directory where Trinidad will look for compiled Java classes (*lib/classes* by default)
 
 ### How to load Java libraries with the application
 
@@ -40,13 +40,13 @@ config.threadsafe!
 ```
 Then run Trinidad with that proper environment set (`trinidad -e production` or use the **environment:** configuration option).
 
-Rack applications are assumed to be thread-safe by default, if you're application is not thread-safe and you'd like to use runtime pooling specify the **:jruby_min_runtime** and **:jruby_max_runtimes** options (as >= 1). Due backwards compatibility Rails applications are pooled by default (unless you've set `config.threadsafe!`) this will change for Rails 4.x where the default is to be thread-safe (in production) and setting `config.threadsafe!` is deprecated.
+Rack applications are assumed to be thread-safe by default, if you're application is not thread-safe and you'd like to use runtime pooling specify the **jruby_min_runtime** and **jruby_max_runtimes** options (as >= 1). Due backwards compatibility Rails applications are pooled by default (unless you've set `config.threadsafe!`) this will change for Rails 4.x where the default is to be thread-safe (in production) and setting `config.threadsafe!` is deprecated.
 
 ### How to run multiple applications within the same Trinidad process
 
-The **:web_apps** option allows us to configure several Rails applications within the same Tomcat container. We must create a section under this option by each application we want to configure and override the configuration options that we need.
+The **web_apps** option allows us to configure several Rails applications within the same Tomcat container. We must create a section under this option by each application we want to configure and override the configuration options that we need.
 
-If the **:context_path** option is not present it takes the key of the section as the context path (but if the key of that section is **:default** the context path with be "/"). 
+If the **context_path** option is not present it takes the key of the section as the context path (but if the key of that section is **default** the context path with be "/"). 
 
 Following is an example of how to configure 3 applications running side by side:
 ```
@@ -72,73 +72,67 @@ and Trinidad will load those three applications using the directory names as con
 ## Configuration Template
 
 this configuration file contains all options that can be set, you can use it as a template but probably you are not going to need all of them:
-```
+```yaml
 ---
-  address: localhost
-  port: 3000  # port where trinidad is running
-  ajp:            # ajp configuration section
-    port: 3031
-  ssl:            # ssl configuration section
-    port: 3081
-  apps_base: # directory where several applications are located
-
-  # Begin: options that can be overrided into the web_apps section
-
-  environment: production  # environment for rails applications
-  jruby_min_runtimes: 1 # min number of runtimes
-  jruby_max_runtimes: 1 # max number of runtimes
-  libs_dir: lib  # directory where libraries packed as jars can be found
-  classes_dir: classes # directory where other java classes can be found
+  address: localhost # set to 127.0.0.1 if Trinidad behind a web server such as Apache
+  port: 3000  # port where Trinidad is running
+  http: # HTTP connector setup
+    acceptCount: 100
+    maxThreads: 200
+    maxKeepAliveRequests: 100
+    # ... https://github.com/trinidad/trinidad/wiki/HTTP-Connector
+  #ajp: # AJP configuration
+    #port: 3031
+    # ... https://github.com/trinidad/trinidad/wiki/AJP-Configuration
+  #ssl: # SSL configuration
+    #port: 3081
+    # ... https://github.com/trinidad/trinidad/wiki/Secure-Socket-Layer-%28SSL%29
+  #apps_base: # directory where several applications are located
+  #
+  # Begin: Configuration options that can be overrided per web-application
+  #
+  environment: production
+  jruby_min_runtimes: 1 # min number of JRuby runtimes to use
+  jruby_max_runtimes: 1 # max number of JRuby runtimes to use
+  libs_dir: lib # directory where libraries packed as jars can be found
+  classes_dir: classes # directory where compiled java classes can be found
   default_web_xml: config/web.xml # if you are using a custom web.xml
   context_path: / # default context path
-  web_app_dir: /var/www/rails # system path where the application is located, by default is PWD
-  rackup: config.ru # rackup script if you are running a non rails application
+  web_app_dir: "." # system path where the application is located, by default is PWD
+  rackup: config.ru # rackup script if you are running a (non-Rails) Rack application
   public: public # system path where your public files are located
-  log: log level
-
-  # End: options that can be overrided into the web_apps section
-
-  extensions:  # if you are using any server extension
-    daemon: # example, daemon extension
-      pid_file: # pid file
-      jvm_args: # additional arguments for the thread that runs the daemon
-
-  web_apps:  # if you are running more than one application or you are using web apps extensions, hotdeploy or dbpool for instance
-    default:  # the key is the name and the default path for the application, 'default' means path '/', the path can be changed with the option 'context_path'
-       # here you can add any configuration option that could be overrided
-       extensions: # if you are using any webapp extension
-         hotdeploy: #example, hotdeploy extension
-           monitor: tmp/restart.txt # file to monitorize
-           delay: 30000 # delay to check the file, perhaps 1 second is too much for production :)
-    another_app: # configuring another application
-        context_path: /foo # this will be the path rather than 'another_app'
-        web_app_dir: /var/www/foo # system path where this application is located
+  #
+  # End: Configuration options that can be overrided per web-application
+  #
+  extensions: # if you are using any Trinidad extension
+    #daemon: # sample daemon extension
+      #pid_file: # pid file
+      #jvm_args: # additional arguments for the thread that runs the daemon
+  #
+  web_apps: # if running more than one application or using web apps extensions
+    default: # by default the name is used as the context path, 'default' means the root path '/'
+       # Here you can override any already configured options or add new ones e.g. :
+       #extensions:
+          #mysql_dbpool:
+            #jndi: 'jdbc/BarDB'
+            #username: 'root'
+            #password: 'pass'
+            #url: 'localhost:3306/bar'
+            #maxActive: 100
+            #maxIdle: 30
+            #maxWait: 10000
+    foo_app: # configuring another application
+      context_path: /foo # this will be the path rather than '/foo_app'
+      web_app_dir: /var/www/foo_app # system path where this application is located
 
 ```
 
-## Tuning for scaling up
+### More Configuration
 
-When you have a lots of requests to your Trinidad application, you can optimize resource availability and usage as follows:
+[[HTTP Connector]]
 
-* Increase the number of worker threads (e.g. to 2000, default is 200). If the application reaches this limit too early, the application is slow because new incoming requests would wait for a worker thread to become free. Notice that there are usually about that many worker threads as there are parallel (HTTP) connections. Thus, a connection from a HTTP client which is just idle (e.g. due to HTTP keep alive) also consumes a worker thread.
-* Decrease the time until the (next) HTTP request is expected (e.g. to 15000ms, default is 60000ms). This will reduce the number of idle worker threads waiting for the next HTTP request.
-* Increase the number of file descriptors (e.g. to 16384, the default is often 1024). Each TCP connection consumes a file descriptor, each connection to the database also usually consumes a file descriptor.
-* Use the "server" Java VM implementation. It has more elaborate optimizations and thus reduces long-term CPU load.
-* Consider to set the compile mode to FORCE (default is JIT). This increases the startup time considerably, but saves time later when traffic hits the application.
-* You may need to increase the size limit of the permanent generation heap (e.g. to 2GiB), especially if you have set compile mode to FORCE, as each Java class and method is stored there, and there may be lots of them if you force compilation.
-* Increase the size limit of the Java object heap (to the amount of RAM you can (and want to) afford for the trinidad process, e.g. 70% of the physical RAM size).
-* Decrease the per-thread stack size (e.g. to 512KiB, the default could be for example 1MiB or 2MiB). Notice that if the stack size is too small, deep recursion may fail. This happens in practice especially with bundler.
-* Make your application threadsafe and allow trinidad to send multiple request to your application in parallel.
+[[AJP-Configuration]]
 
+[[Secure-Socket-Layer-(SSL)]]
 
-This to leads to this *config/trinidad.yml*:
-```
-http:
-  maxThreads: 2000
-  connectionTimeout: 15000
-```
-
-and to this (bash) command line
-```
-ulimit -n 16384; jruby --server -J-Djruby.compile.mode=FORCE -J-XX:MaxPermSize=2048m -J-Xmx7500m -J-Xss512k -S trinidad --threadsafe -e production --config config/trinidad.yml
-```
+[[Performance-Tunning]]
