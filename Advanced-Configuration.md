@@ -51,15 +51,15 @@ If the **context_path** option is not present it takes the key of the section as
 Following is an example of how to configure 3 applications running side by side:
 ```
 ---
-  :environment: 'production' # environment gets inherited for each application
-  :web_apps:
-    :default: # context path is '/' (running at http://localhost:3000/)
-      :web_app_dir: 'web_apps/mock'
-    :mock1:   # context path is '/mock1' (root at http://localhost:3000/mock1)
-      :web_app_dir: 'web_apps/mock1'
-    :mock2:
-      :web_app_dir: 'web_apps/mock2'
-      :context_path: /mock22 # serving at http://localhost:3000/mock22
+  environment: 'production' # environment gets inherited for each application
+  web_apps:
+    default: # context path is '/' (running at http://localhost:3000/)
+      web_app_dir: 'web_apps/mock'
+    mock1:   # context path is '/mock1' (root at http://localhost:3000/mock1)
+      web_app_dir: 'web_apps/mock1'
+    mock2:
+      web_app_dir: 'web_apps/mock2'
+      context_path: /mock22 # serving at http://localhost:3000/mock22
 ```
 
 There's also an easier way to run several applications using the command line option `--apps` or in the configuration option **:apps_base**. This option sets the directory where the applications are located and Trinidad loads each one of them automatically. 
