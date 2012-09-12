@@ -19,14 +19,16 @@ This page tries to describe supported configuration options in a detail.
 * **environment** - global environment that every deployed Rack (Rails) application will use (unless overiden by the concrete app configuration)
 * **jruby_min_runtimes** - minimum (J)Ruby runtimes to create, runtimes will be pooled as requests come in (for more predictable request times consider setting the min to the same value as max - ensuring multiple application runtimes are booted up front when the server starts)
 * **jruby_max_runtimes** - maximum Ruby runtimes allowed to be created (set to min and max to 1 if your application is thread-safe, for a Rails app setting `config.threadsafe!` is detected)
+* **jruby_compat_version** - "1.8" or "1.9", note that you might set a different value for different applications deployed on a single server
 * **context_path** - server URL path where the application is located e.g. "/app1"
 * **web_app_dir** - directory where the application is located (assuming a single application to be run)
 * **rackup** - system path to the rackup (*config.ru*) file, it must be relative to the **web_app_dir**
 * **public** - system path the the public directory, assumed to be relative to **web_app_dir**
 * **web_apps** - option to configure multiple web applications located in the same parent directory
-* **default_web_xml** - default *web.xml* JavaEE deployment descriptor that every application will use
 * **libs_dir** - directory where Trinidad will look for Java .jar archives (*lib* by default)
 * **classes_dir** - directory where Trinidad will look for compiled Java classes (*lib/classes* by default)
+* **default_web_xml** - default *web.xml* JavaEE deployment descriptor that every application will use
+* **reload_strategy** - reload strategy to use (the default strategy "restarts" the application context)
 
 ### How to load Java libraries with the application
 
@@ -94,13 +96,15 @@ this configuration file contains all options that can be set, you can use it as 
   environment: production
   jruby_min_runtimes: 1 # min number of JRuby runtimes to use
   jruby_max_runtimes: 1 # max number of JRuby runtimes to use
-  libs_dir: lib # directory where libraries packed as jars can be found
-  classes_dir: classes # directory where compiled java classes can be found
-  default_web_xml: config/web.xml # if you are using a custom web.xml
+  jruby_compat_version: 1.9 # or 1.8 by default uses the same value as current
   context_path: / # default context path
   web_app_dir: "." # system path where the application is located, by default is PWD
   rackup: config.ru # rackup script if you are running a (non-Rails) Rack application
   public: public # system path where your public files are located
+  libs_dir: lib # directory where libraries packed as jars can be found
+  classes_dir: classes # directory where compiled java classes can be found
+  default_web_xml: config/web.xml # if you are using a custom web.xml
+  reload_strategy: default # alternatively you might use "rolling"
   #
   # End: Configuration options that can be overrided per web-application
   #
