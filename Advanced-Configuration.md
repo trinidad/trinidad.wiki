@@ -96,7 +96,7 @@ this configuration file contains all options that can be set, you can use it as 
   environment: production
   jruby_min_runtimes: 1 # min number of JRuby runtimes to use
   jruby_max_runtimes: 1 # max number of JRuby runtimes to use
-  jruby_compat_version: 1.9 # or 1.8 by default uses the same value as current
+  jruby_compat_version: 1.9 # or 1.8 by default uses the same as trinidad is running
   context_path: / # default context path
   web_app_dir: "." # system path where the application is located, by default is PWD
   rackup: config.ru # rackup script if you are running a (non-Rails) Rack application
