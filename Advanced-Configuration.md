@@ -12,7 +12,7 @@ This page tries to describe supported configuration options in a detail.
 * **ssl** - options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
 * **ajp** - options to configure the AJP connector, see [[AJP Configuration]]
 * **address** - server's host name (localhost by default)
-* **apps_base** - directory where several application live (`--apps` on command line)
+* **apps_base** - directory where several applications to be run live (in sub-directories)
 
 ## Application Options
 
@@ -21,18 +21,18 @@ This page tries to describe supported configuration options in a detail.
 * **jruby_max_runtimes** - maximum Ruby runtimes allowed to be created (set to min and max to 1 if your application is thread-safe, for a Rails app setting `config.threadsafe!` is detected)
 * **jruby_compat_version** - "1.8" or "1.9", note that you might set a different value for different applications deployed on a single server
 * **context_path** - server URL path where the application is located e.g. "/app1"
-* **web_app_dir** - directory where the application is located (assuming a single application to be run)
-* **rackup** - system path to the rackup (*config.ru*) file, it must be relative to the **web_app_dir**
-* **public** - system path the the public directory, assumed to be relative to **web_app_dir**
+* **root_dir** - directory where the application is located (assuming a single application to be run)
+* **rackup** - system path to the rackup (*config.ru*) file, assumed to be relative to **root_dir**
+* **public** - system path the the public directory, might be specified relative to **root_dir**
 * **web_apps** - option to configure multiple web applications located in the same parent directory
-* **libs_dir** - directory where Trinidad will look for Java .jar archives (*lib* by default)
-* **classes_dir** - directory where Trinidad will look for compiled Java classes (*lib/classes* by default)
+* **java_lib** - directory where Trinidad will look for Java .jar archives (*lib/java* by default)
+* **java_classes** - directory where Trinidad will look for compiled Java classes (*lib/java/classes* by default)
 * **default_web_xml** - default *web.xml* JavaEE deployment descriptor that every application will use
 * **reload_strategy** - reload strategy to use (the default strategy "restarts" the application context)
 
 ### How to load Java libraries with the application
 
-By default, Trinidad loads any Java library packed as a .jar file if placed in the *lib* directory along with your application. In the same way, it loads any Java .class files from the *lib/classes* directory. These options can be configured with the parameters `--libs_dir` and `--classes_dir`.
+By default, Trinidad loads any Java library packed as a .jar file if placed in the *lib/java* directory along with your application. In the same way, it loads any Java .class files from the *lib/java/classes* directory. These options can be changed in the configuration or from the command line with `--java_lib` and `--java_classes`.
 
 ### How to run a applications as thread-safe
 
@@ -42,7 +42,7 @@ config.threadsafe!
 ```
 Then run Trinidad with that proper environment set (`trinidad -e production` or use the **environment:** configuration option).
 
-Rack applications are assumed to be thread-safe by default, if you're application is not thread-safe and you'd like to use runtime pooling specify the **jruby_min_runtime** and **jruby_max_runtimes** options (as >= 1). Due backwards compatibility Rails applications are pooled by default (unless you've set `config.threadsafe!`) this will change for Rails 4.x where the default is to be thread-safe (in production) and setting `config.threadsafe!` is deprecated.
+JRuby-Rack assumes (non-Rails) Rack applications to be thread-safe by default, if you're application is not thread-safe and you'd like to use runtime pooling specify the **jruby_min_runtime** and **jruby_max_runtimes** options (as >= 1). Due backwards compatibility Rails applications are pooled by default (unless you've set `config.threadsafe!`) this will change for Rails 4.x where the default is to be thread-safe (in production) and setting `config.threadsafe!` is deprecated.
 
 ### How to run multiple applications within the same Trinidad process
 
@@ -56,11 +56,11 @@ Following is an example of how to configure 3 applications running side by side:
   environment: 'production' # environment gets inherited for each application
   web_apps:
     default: # context path is '/' (running at http://localhost:3000/)
-      web_app_dir: 'web_apps/mock'
+      root_dir: 'web_apps/mock'
     mock1:   # context path is '/mock1' (root at http://localhost:3000/mock1)
-      web_app_dir: 'web_apps/mock1'
+      root_dir: 'web_apps/mock1'
     mock2:
-      web_app_dir: 'web_apps/mock2'
+      root_dir: 'web_apps/mock2'
       context_path: /mock22 # serving at http://localhost:3000/mock22
 ```
 
@@ -98,11 +98,20 @@ this configuration file contains all options that can be set, you can use it as 
   jruby_max_runtimes: 1 # max number of JRuby runtimes to use
   jruby_compat_version: 1.9 # or 1.8 by default uses the same as trinidad is running
   context_path: / # default context path
-  web_app_dir: "." # system path where the application is located, by default is PWD
+  root_dir: "." # system path where the application is located, by default is PWD
   rackup: config.ru # rackup script if you are running a (non-Rails) Rack application
-  public: public # system path where your public files are located
-  libs_dir: lib # directory where libraries packed as jars can be found
-  classes_dir: classes # directory where compiled java classes can be found
+  public: public # system path (relative to root) where your public files are located
+  # If you do not put a web-server in front of Trinidad you might tune asset caching :
+  #public: 
+  #  root: public # same as the above "public: public" setting
+  #  aliases: # allows to "link" other directories into the public root e.g. :
+  #    /home: /var/local/www
+  #  cached: true # enable (in-memory) asset caching on for env != 'development'
+  #  cache_ttl: 5000 # cache TTL in millis (might want to increase this)
+  #  cache_max_size: 10240 # the maximum cache size in kB
+  #  cache_object_max_size: 512 # max size for a cached object (asset) in kB
+  java_lib: lib/java # directory where libraries packed as jars can be found
+  java_classes: lib/java/classes # directory where compiled java classes can be found
   default_web_xml: config/web.xml # if you are using a custom web.xml
   reload_strategy: default # alternatively you might use "rolling"
   #
