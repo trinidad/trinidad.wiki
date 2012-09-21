@@ -28,7 +28,7 @@ It's similar to a Rails **routes.rb** file (although it might seem less powerful
 
 The default setup for the `RackServlet` might be changed in Trinidad's configuration :
 
-```yml
+```yaml
 ---
   port: 3000  # port where Trinidad is running
   #
@@ -47,7 +47,6 @@ This will change the "rack" servlet class being responsible to route to the Ruby
 Alternatively you can set this up in a *web.xml* but to let Trinidad know that it does not need to setup the `RackServlet` (there might be multiple unrelated servlets configured in a descriptor) you should name such a servlet **"rack"** e.g. the above is similar to the following snippet :
 
 ```xml
-<!-- ... -->
   <servlet>
     <servlet-name>rack</servlet-name> <!-- ! naming convention ! -->
     <servlet-class>org.sample.rack.CustomRackServlet</servlet-class>
@@ -60,6 +59,32 @@ Alternatively you can set this up in a *web.xml* but to let Trinidad know that i
     <servlet-name>rack</servlet-name>
     <url-pattern>/*</url-pattern>
   </servlet-mapping>
-<!-- ... -->
 ```
 
+Since JRuby-Rack supports the filter mode as well, you can configure the filter and Trinidad will not set-up a "rack" servlet in such case either : 
+
+```xml
+  <filter>
+    <filter-name>rack</filter-name>
+    <filter-class>org.jruby.rack.RackFilter</filter-class>
+    <!-- optional filter configuration init-params : -->
+    <init-param> 
+      <param-name>resetUnhandledResponse</param-name>
+      <param-value>true</param-value> <!-- true (default), false or buffer -->
+    </init-param>
+    <init-param> 
+      <param-name>addsHtmlToPathInfo</param-name>
+      <param-value>true</param-value> <!-- true (default), false -->
+    </init-param>
+    <init-param> 
+      <param-name>verifiesHtmlResource</param-name>
+      <param-value>false</param-value> <!-- true, false (default) -->
+    </init-param>
+  </filter>
+  <filter-mapping>
+    <filter-name>rack</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+```
+
+Yet again if you do use a custom filter class to do a similar job as `RackFilter` you simply name it as **"rack"** and Trinidad assumes there's no need for a rack servlet to be configured.
