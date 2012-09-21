@@ -44,7 +44,7 @@ The default setup for the `RackServlet` might be changed in Trinidad's configura
 ```
 This will change the "rack" servlet class being responsible to route to the Ruby application (in does not have to inherit from `org.jruby.rack.RackServlet`). Than there's a mapping for the servlet, you can specify multiple mappings if you need to using the YAML list syntax. And optinally some init paramaters might be configured which are going to be used to initialize the servlet (this is once again a Servlet API memento - since you specify a class and the container creates an instance of the servlet init params provide you with a way to tune the instance before it gets handling requests).
 
-Alternatively you can set this up in a *web.xml* but to let Trinidad know that it does not need to setup the `RackServlet` (there might be multiple unrelated servlets configured in a descriptor) you should name such a servlet **"rack"** e.g. the above is similar to the following snippet :
+Alternatively you can set this up in a *config/web.xml* but to let Trinidad know that it does not need to setup the `RackServlet` (there might be multiple unrelated servlets configured in a descriptor) you should name such a servlet **"rack"** e.g. the above is similar to the following snippet :
 
 ```xml
   <servlet>
@@ -92,6 +92,32 @@ Yet again if you do use a custom filter class to do a similar job as `RackFilter
 
 #### Default Servlet
 
+Tomcat provides a default servlet mapped to the application root for every deployed app, this servlet is also responsible for serving static assets - all requests (unless matched by a specific mapping) are first rooted to the default **/** mapping and if handled are not rooted elsewhere. Besides the `DefaultServlet` is capable of acting as an "asset" consumer (handled PUT/DELETE requests with files) if configured so.
+
+The default `DefaultServlet` configuration is left as is for all apps but since Rack applications usually contain a *public* directory to be mapped to the root path when static files are requested, Trinidad uses a custom-class to accomplish this, here's how the configuration looks like by default (even if nothing is specified) :
+
+```ruby
+Trinidad.configure do |config|
+  # ...
+  config[:default_servlet] = {
+    :class => 'rb.trinidad.servlets.DefaultServlet',
+    :mapping => [ '/' ]
+    :load_on_startup => 1
+  }
+  # you can even set a servlet instance when using the Ruby 
+  # configuration (will be assumed to be configured already) :
+  #config[:default_servlet] = org.sample.MyDefaultServlet.new
+end
+```
+Just like previously with the **rack_servlet** configuration you can tune this as you wish (assuming you do understand what is that you're doing :)) or you might preferably add supported init parameters to tune the servlet, for example to get debugging (about asset serving) in the logs :
+```yaml
+---
+  # ...
+  default_servlet:
+    init_params:
+      debug: 1
+```
+
 #### JSP Support
 
 [JSP](http://en.wikipedia.org/wiki/JavaServer_Pages#Syntax) is a technology similar to ERB in Java land. However, most framework invented their own view layer thus it's not used that much as one might expect, still it's a pretty useful concept to write "scripted" Java pages since they're compiled to Java classes and usually provide exceptional performance (once compiled). Since one can obtain the Java request and response objects using `env['java.servlet_request']` and `env['java.servlet_response']` in a Rack app deployed to Trinidad it's possible to use those to forward or include to a .jsp page (e.g. using `servlet_request.getRequestDispatcher(path).forward(servlet_request, servlet_response)`).
@@ -110,7 +136,7 @@ But to use JSPs you're need to configure it since it's disabled by default (for 
   jsp_servlet: true
 ```
 
-Alternatively you can provide servlet init parameters or specify different mappings than the default ones or even use a custom servlet class in case you need to adapt it, here's a default setup :
+Alternatively you can provide servlet init parameters or specify different mappings than the default ones or even use a custom servlet class in case you need to adapt it, here's a sample (actually the same as what happens by default when you specify simply "true") setup :
 ```yaml
 ---
   jsp_servlet:
@@ -118,6 +144,7 @@ Alternatively you can provide servlet init parameters or specify different mappi
     mapping:
       - "*.jsp"
       - "*.jspx"
+    load_on_startup: 3
     init_params:
       fork: false
 ```
