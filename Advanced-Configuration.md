@@ -139,6 +139,7 @@ this configuration file contains all options that can be set, you can use it as 
       web_app_dir: /var/www/foo_app # system path where this application is located
 
 ```
+The template is not complete, there's a few more options available on [[Java Integration]].
 
 ### More Configuration
 
@@ -147,5 +148,7 @@ this configuration file contains all options that can be set, you can use it as 
 [[AJP-Configuration]]
 
 [[Secure-Socket-Layer-(SSL)]]
+
+[[Java Integration]]
 
 [[Performance-Tunning]]
