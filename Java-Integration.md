@@ -88,3 +88,36 @@ Since JRuby-Rack supports the filter mode as well, you can configure the filter 
 ```
 
 Yet again if you do use a custom filter class to do a similar job as `RackFilter` you simply name it as **"rack"** and Trinidad assumes there's no need for a rack servlet to be configured.
+
+
+#### Default Servlet
+
+#### JSP Support
+
+[JSP](http://en.wikipedia.org/wiki/JavaServer_Pages#Syntax) is a technology similar to ERB in Java land. However, most framework invented their own view layer thus it's not used that much as one might expect, still it's a pretty useful concept to write "scripted" Java pages since they're compiled to Java classes and usually provide exceptional performance (once compiled). Since one can obtain the Java request and response objects using `env['java.servlet_request']` and `env['java.servlet_response']` in a Rack app deployed to Trinidad it's possible to use those to forward or include to a .jsp page (e.g. using `servlet_request.getRequestDispatcher(path).forward(servlet_request, servlet_response)`).
+
+There's even shortcuts provided as a Rack request extensions :
+
+```ruby
+request.forward_to('/path/mapped/to/jsp') # forwards to a JSP (or servlet)
+request.render('/path/mapped/to/jsp') # "renders" the response from a JSP
+```
+
+But to use JSPs you're need to configure it since it's disabled by default (for Rack applications) e.g. in *trinidad.yml* :
+```yaml
+---
+  # ...
+  jsp_servlet: true
+```
+
+Alternatively you can provide servlet init parameters or specify different mappings than the default ones or even use a custom servlet class in case you need to adapt it, here's a default setup :
+```yaml
+---
+  jsp_servlet:
+    class: org.apache.jasper.servlet.JspServlet
+    mapping:
+      - "*.jsp"
+      - "*.jspx"
+    init_params:
+      fork: false
+```
