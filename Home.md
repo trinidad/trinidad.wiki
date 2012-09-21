@@ -7,7 +7,7 @@ The server works similar to a Ruby web-server such as Mongrel and allows you to 
 * [AJP Connector Configuration](AJP-Configuration)
 * [SSL Connector Configuration](Secure-Socket-Layer-(SSL))
 * [SSL End-To-End Example](SSL-End-To-End-Example)
-* [Java Integration](Java-Integration)
+* [Java Integration](Java-Integration) 
 
 ### How-To-s
 * [Apache load balancing with Trinidad](http://wiki.github.com/trinidad/trinidad/ajp-configuration#load_balancing)
