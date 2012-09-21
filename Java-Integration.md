@@ -1,0 +1,65 @@
+Trinidad allows for customizations for some of it's Java parts and defaults.
+Since it's built upon [Tomcat 7.x](http://tomcat.apache.org/tomcat-7.0-doc/) a Java Servlet 3.0 Container, the following might require some understanding of at least the [Servlet API](http://www.oracle.com/technetwork/java/index-jsp-135475.html).
+
+### Configuration
+
+The configuration template presented in [Advanced Configuration](Advanced-Configuration) already provides us with a way to turn Java parameters, but there's actually more and the template ain't complete. 
+
+#### Rack Servlet
+
+Trinidad built upon [JRuby-Rack](https://github.com/jruby/jruby-rack) needs to configure an entry point for every application deployed so that requests are correctly routed into the Rack / Rails runtime.
+To do this it sets up a servlet provided to handle all requests (mapping `/*`). Here's how it might look like if it were configured using the "usual" (Java Servlet) way in a *web.xml* file called deployment descriptor :
+```xml
+<web-app>
+  <servlet>
+    <servlet-name>rack</servlet-name>
+    <servlet-class>org.jruby.rack.RackServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>rack</servlet-name>
+    <url-pattern>/*</url-pattern>
+  </servlet-mapping>
+</web-app>
+```
+
+It's similar to a Rails **routes.rb** file (although it might seem less powerful), it is the standard for every Java web framework and application frameworks might do their own internal routing (just like Rails does) but still need to map a piece of their code as an entry point in this "meta" routing configuration file. And since JRuby-Rack might be considered yet another Java web framework (that happens to run Ruby on Rails applications) it needs an entry point specified.
+
+**WARNING:**: Further configuration samples won't go into detail explaining every piece and as already noted will assume understanding of the Java Servlet terminology basics.
+
+The default setup for the `RackServlet` might be changed in Trinidad's configuration :
+
+```yml
+---
+  port: 3000  # port where Trinidad is running
+  #
+  # These can be specified (and thus overriden) per web-application :
+  #
+  #java_lib: lib/java # directory where libraries packed as jars can be found
+  #java_classes: lib/java/classes # directory where compiled java classes can be found
+  rack_serlet:
+    class: org.sample.rack.CustomRackServlet
+    mapping: /*
+    init_params:
+      debug: true
+```
+This will change the "rack" servlet class being responsible to route to the Ruby application (in does not have to inherit from `org.jruby.rack.RackServlet`). Than there's a mapping for the servlet, you can specify multiple mappings if you need to using the YAML list syntax. And optinally some init paramaters might be configured which are going to be used to initialize the servlet (this is once again a Servlet API memento - since you specify a class and the container creates an instance of the servlet init params provide you with a way to tune the instance before it gets handling requests).
+
+Alternatively you can set this up in a *web.xml* but to let Trinidad know that it does not need to setup the `RackServlet` (there might be multiple unrelated servlets configured in a descriptor) you should name such a servlet **"rack"** e.g. the above is similar to the following snippet :
+
+```xml
+<!-- ... -->
+  <servlet>
+    <servlet-name>rack</servlet-name> <!-- ! naming convention ! -->
+    <servlet-class>org.sample.rack.CustomRackServlet</servlet-class>
+    <init-param> 
+      <param-name>debug</param-name>
+      <param-value>true</param-value>
+    </init-param>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>rack</servlet-name>
+    <url-pattern>/*</url-pattern>
+  </servlet-mapping>
+<!-- ... -->
+```
+
