@@ -12,3 +12,4 @@ https://rubygems.org/search?query=trinidad_%25_extension
 * Trinidad's Management Console and REST API: http://github.com/trinidad/trinidad_sandbox_extension
 * Scheduler, based on Quartz: http://github.com/trinidad/trinidad_scheduler_extension
 * (Threaded) Resque, run Resque workers in threads: https://github.com/carlhoerberg/trinidad_threaded_resque_extension
+* Support for Remote Monitoring with JMX: http://github.com/kares/trinidad_jmx_remote_extension
