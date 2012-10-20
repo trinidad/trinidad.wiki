@@ -1,26 +1,33 @@
+There are usually several components involved in serving a request (connection settings, worker thread pool, database connection, memcached, redis etc.) and each application is different thus some tips on scaling might be more appropriate then others depending on application specifics. If you're unsure whether a change will have a positive impact on your server throughput always back your decision up with data. Esp. when tuning to serve more requests with the same hardware measure using tools such as [ab](http://httpd.apache.org/docs/2.2/programs/ab.html) or [httperf](http://www.hpl.hp.com/research/linux/httperf/).
+
 ## Scaling Up
 
-When you have a lots of requests to your Trinidad application, you can optimize resource availability and usage as follows:
+When you have a lots of requests coming to your Trinidad application, here are some (mostly general) tips to follow to try optimizing resource availability and usage:
 
-* Increase the number of worker threads (e.g. to 2000, default is 200). If the application reaches this limit too early, the application is slow because new incoming requests would wait for a worker thread to become free. Notice that there are usually about that many worker threads as there are parallel (HTTP) connections. Thus, a connection from a HTTP client which is just idle (e.g. due to HTTP keep alive) also consumes a worker thread.
-* Decrease the time until the (next) HTTP request is expected (e.g. to 15000ms, default is 60000ms). This will reduce the number of idle worker threads waiting for the next HTTP request.
-* Increase the number of file descriptors (e.g. to 16384, the default is often 1024). Each TCP connection consumes a file descriptor, each connection to the database also usually consumes a file descriptor.
-* Use the "server" Java VM implementation. It has more elaborate optimizations and thus reduces long-term CPU load.
-* Consider to set the compile mode to FORCE (default is JIT). This increases the startup time considerably, but saves time later when traffic hits the application.
-* You may need to increase the size limit of the permanent generation heap (e.g. to 2GiB), especially if you have set compile mode to FORCE, as each Java class and method is stored there, and there may be lots of them if you force compilation.
-* Increase the size limit of the Java object heap (to the amount of RAM you can (and want to) afford for the trinidad process, e.g. 70% of the physical RAM size).
-* Decrease the per-thread stack size (e.g. to 512KiB, the default could be for example 1MiB or 2MiB). Notice that if the stack size is too small, deep recursion may fail. This happens in practice especially with bundler.
-* Make your application threadsafe and allow trinidad to send multiple request to your application in parallel.
+* Make sure you're using the "server" (`jruby --server -S trinidad`) Java VM (Sun/Oracle/Open JDK). It has more elaborate optimizations and thus reduces long-term CPU load. 
 
+* Increase the number of worker threads (e.g. to 1000, default is 200). If the application reaches this limit too early, the application is slow because new incoming requests would wait for a worker thread to become free. Notice that there are usually about that many worker threads as there are parallel (HTTP) connections. Thus, a connection from a HTTP client which is just idle (e.g. due to HTTP keep alive) most likely consumes a worker thread as well (check [Connector](HTTP-Connector) documentation as well).
 
-This to leads to this *config/trinidad.yml*:
+* Decrease the time until the (next) HTTP request is expected (e.g. to 15000ms, default is 60000ms). This will reduce the number of idle worker threads waiting for the next HTTP request. Sample *config/trinidad.yml* :
 ```
 http:
-  maxThreads: 2000
+  maxThreads: 1000
   connectionTimeout: 15000
 ```
+With a large (>= 1000) worker thread pool you might need to increase the number of file descriptors a single process can handle (e.g. to 16384, the default is often 1024). Each TCP connection consumes a file descriptor, each connection to the database also usually consumes a file descriptor. Using more threads means the server will need more memory as well, here's a sample using 2GiB of memory :
+```
+ulimit -n 16384; jruby --server -J-Xmx2048m -J-Xms2048m -J-Xmn512m -J-XX:MaxPermSize=512m -S trinidad -e production --threadsafe --config config/trinidad.yml
+```
 
-and to this (bash) command line
-```
-ulimit -n 16384; jruby --server -J-Djruby.compile.mode=FORCE -J-XX:MaxPermSize=2048m -J-Xmx7500m -J-Xss512k -S trinidad --threadsafe -e production --config config/trinidad.yml
-```
+Besides increasing the number of workers (>= 1000) and thus memory as well it's usually better to use 2 (or more) Trinidad server instances and put a proxy (Apache or Nginx) in front of them. This should be fine for most applications (with a cookie or memcached session store) unless you're using Java HTTP sessions, in that case you'll need to setup a cluster to replicate session data.
+
+* Increase the size limit of the Java heap, to the amount of RAM you can afford for the Trinidad process, e.g. 70% of the physical RAM size (setting `jruby -J-Xmx2048m -S trinidad` as seen above).
+
+* Consider forcing JRuby's compile mode (`jruby -J-Djruby.compile.mode=FORCE -S ...` default is JIT). This will increases the startup time considerably, but should save time later when traffic hits the application.
+
+You may need to increase the size limit of the permanent generation heap (`jruby -J-XX:MaxPermSize=1024m` e.g. to 1-2GiB), especially if you have set compile mode to FORCE, as each Java class and method is stored there, and there may be lots of them if you force compilation.
+
+* Try decreasing the per-thread stack size (e.g. to 512KiB, the default is most likely 2MiB). Notice that if the stack size is too small, deep recursion may fail. This happens in practice especially with Bundler.
+
+You might wan to look at JRuby's [Performance Tuning](https://github.com/jruby/jruby/wiki/PerformanceTuning) tips as well.
+
