@@ -18,7 +18,6 @@ With a large (>= 1000) worker thread pool you might need to increase the number 
 ```
 ulimit -n 16384; jruby --server -J-Xmx2048m -J-Xms2048m -J-Xmn512m -J-XX:MaxPermSize=512m -S trinidad -e production --threadsafe --config config/trinidad.yml
 ```
-
 Besides increasing the number of workers (>= 1000) and thus memory as well it's usually better to use 2 (or more) Trinidad server instances and put a proxy (Apache or Nginx) in front of them. This should be fine for most applications (with a cookie or memcached session store) unless you're using Java HTTP sessions, in that case you'll need to setup a cluster to replicate session data.
 
 * Increase the size limit of the Java heap, to the amount of RAM you can afford for the Trinidad process, e.g. 70% of the physical RAM size (setting `jruby -J-Xmx2048m -S trinidad` as seen above).
@@ -31,3 +30,10 @@ You may need to increase the size limit of the permanent generation heap (`jruby
 
 You might wan to look at JRuby's [Performance Tuning](https://github.com/jruby/jruby/wiki/PerformanceTuning) tips as well.
 
+### Configuration
+
+* If possible make your application **threadsafe!** (*jruby_min_runtimes* = *jruby_max_runtimes* = 1) thus allowing Trinidad to send multiple request to your application in parallel (no need to pool jruby runtimes).
+
+* If pooling multiple runtimes make sure you initialize as many runtimes during application startup as possible (optimally *jruby_min_runtimes* = *jruby_max_runtimes* > 1), please also
+
+* When using pooling decrease the runtime acquire timeout (*jruby_runtime_acquire_timeout* = 5.0) it's by default decreased by Trinidad to 5 seconds (JRuby-Rack default is 10 seconds) and is the timeout a request will wait for a runtime from the pool to become available processing the request (assuming all runtimes from the pool are busy).
