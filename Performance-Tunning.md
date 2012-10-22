@@ -30,6 +30,8 @@ You may need to increase the size limit of the permanent generation heap (`jruby
 
 You might wan to look at JRuby's [Performance Tuning](https://github.com/jruby/jruby/wiki/PerformanceTuning) tips as well.
 
+[Scaling Rails Series](http://railslab.newrelic.com/scaling-rails) provides a good start on scaling Ruby on Rails applications.
+
 ### Configuration
 
 * If possible make your application **threadsafe!** (*jruby_min_runtimes* = *jruby_max_runtimes* = 1) thus allowing Trinidad to send multiple request to your application in parallel (no need to pool jruby runtimes).
@@ -37,3 +39,68 @@ You might wan to look at JRuby's [Performance Tuning](https://github.com/jruby/j
 * If pooling multiple runtimes make sure you initialize as many runtimes during application startup as possible (optimally *jruby_min_runtimes* = *jruby_max_runtimes* > 1), please also
 
 * When using pooling decrease the runtime acquire timeout (*jruby_runtime_acquire_timeout* = 5.0) it's by default decreased by Trinidad to 5 seconds (JRuby-Rack default is 10 seconds) and is the timeout a request will wait for a runtime from the pool to become available processing the request (assuming all runtimes from the pool are busy).
+
+### DB Connections
+
+It's important to understand what `ActiveRecord`'s built-in database connection pooling does and thus how it's to be configured under JRuby. As JRuby can utilize multiple-threads in a single-process, in a DB "heavy" application setting the pool low might lower your throughput.
+
+* If you're application is running `threadsafe!` you will most likely need to increase the pool settings under your environment's *database.yml* key or alternatively you can configure an external database pool (and thus remove the pool setting from the configuration).
+
+* If you're not running `threadsafe!` you (most-likely) won't need connection pooling for your runtimes (each runtime has an isolated version of your application code loaded and thus a separate pool as well) - simply comment out the pool setting in your *database.yml* e.g. :
+```yml
+# ...
+production:
+  adapter: mysql
+  database: sample
+  encoding: utf8
+  reconnect: false
+  #pool: 5
+  host: localhost
+  username: root
+  password:
+```
+
+* Database connections are best managed externally to your application, as pooling is a domain outside of your application - you only care to get a connection when you need one. There are several advantages to using an external pool over the Rails built-in AR pool :
+
+ * same logic applies no matter if you do use pooling or not
+ * no need to throw away and rebuild the pool when application gets redeployed (potentially faster redeploys)
+ * database connection pools can be shared by multiple apps running within the same process
+ * external pools have usually better fine tuning configuration options
+```
+# config/database.yml
+<% if defined? $servlet_context %>
+production:
+  adapter: jdbcpostgresql
+  jndi: java:/comp/env/jdbc/SampleDB
+<% else %>
+production:
+  adapter: postgresql
+  encoding: utf8
+  database: sample
+  username: sample
+  password: secret
+  pool: 5
+<% end %>
+```
+```
+# config/trinidad.yml
+---
+  # ...
+  extensions:
+    postgresql_dbpool:
+      jndi: 'jdbc/SampleDB'
+      url: 'localhost:5432/sample'
+      username: sample
+      password: secret
+      #maxActive: 50  # max nodes actives
+      #maxIdle:   10  # max nodes idles
+      #maxWait: 10000 # max nodes waiting
+```
+```
+# Gemfile
+# ...
+platform :jruby do
+  gem 'trinidad', :require => false
+  gem 'trinidad_postgresql_dbpool_extension', :require => false
+end
+```
