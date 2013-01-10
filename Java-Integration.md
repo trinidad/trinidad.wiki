@@ -6,6 +6,10 @@ Since it's built upon [Tomcat 7.x](http://tomcat.apache.org/tomcat-7.0-doc/) a J
 
 The configuration template presented in [Advanced Configuration](Advanced-Configuration) already provides us with a way to turn Java parameters, but there's actually more and the template ain't complete. 
 
+* [Rack Servlet](#rack_servlet)
+* [Default Servlet](#default_servlet) (serving static assets)
+* [JSP Support](#jsp_support)
+
 <a name="rack_servlet">
 ### Rack Servlet
 
