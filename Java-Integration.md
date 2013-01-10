@@ -98,7 +98,7 @@ Yet again if you do use a custom filter class to do a similar job as `RackFilter
 <a name="default_servlet">
 ### Default Servlet
 
-Tomcat provides a default servlet mapped to the application root for every deployed app, this servlet is also responsible for serving static assets - all requests (unless matched by a specific mapping) are first rooted to the default **/** mapping and if handled are not rooted elsewhere. Besides the `DefaultServlet` is capable of acting as an "asset" consumer (handled PUT/DELETE requests with files) if configured so.
+Tomcat provides a default servlet mapped to the application root for every deployed app, this servlet is also responsible for [serving (static) assets](/trinidad/trinidad/wiki/Serving-Assets) - all requests (unless matched by a specific mapping) are first rooted to the default **/** mapping and if handled are not rooted elsewhere. Besides the `DefaultServlet` is capable of acting as an "asset" consumer (handled PUT/DELETE requests with files) if configured so.
 
 The default `DefaultServlet` configuration is left as is for all apps but since Rack applications usually contain a *public* directory to be mapped to the root path when static files are requested, Trinidad uses a custom-class to accomplish this, here's how the configuration looks like by default (even if nothing is specified) :
 
