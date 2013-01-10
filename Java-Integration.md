@@ -1,11 +1,13 @@
 Trinidad allows for customizations for some of it's Java parts and defaults.
 Since it's built upon [Tomcat 7.x](http://tomcat.apache.org/tomcat-7.0-doc/) a Java Servlet 3.0 Container, the following might require some understanding of at least the [Servlet API](http://www.oracle.com/technetwork/java/index-jsp-135475.html).
 
-### Configuration
+<a name="configuration">
+## Configuration
 
 The configuration template presented in [Advanced Configuration](Advanced-Configuration) already provides us with a way to turn Java parameters, but there's actually more and the template ain't complete. 
 
-#### Rack Servlet
+<a name="rack_servlet">
+### Rack Servlet
 
 Trinidad built upon [JRuby-Rack](https://github.com/jruby/jruby-rack) needs to configure an entry point for every application deployed so that requests are correctly routed into the Rack / Rails runtime.
 To do this it sets up a servlet provided to handle all requests (mapping `/*`). Here's how it might look like if it were configured using the "usual" (Java Servlet) way in a *web.xml* file called deployment descriptor :
@@ -89,8 +91,8 @@ Since JRuby-Rack supports the filter mode as well, you can configure the filter 
 
 Yet again if you do use a custom filter class to do a similar job as `RackFilter` you simply name it as **"rack"** and Trinidad assumes there's no need for a rack servlet to be configured.
 
-
-#### Default Servlet
+<a name="default_servlet">
+### Default Servlet
 
 Tomcat provides a default servlet mapped to the application root for every deployed app, this servlet is also responsible for serving static assets - all requests (unless matched by a specific mapping) are first rooted to the default **/** mapping and if handled are not rooted elsewhere. Besides the `DefaultServlet` is capable of acting as an "asset" consumer (handled PUT/DELETE requests with files) if configured so.
 
@@ -118,7 +120,9 @@ Just like previously with the **rack_servlet** configuration you can tune this a
       debug: 1
 ```
 
-#### JSP Support
+<a name="jsp_servlet">
+<a name="jsp_support">
+### JSP Support
 
 [JSP](http://en.wikipedia.org/wiki/JavaServer_Pages#Syntax) is a technology similar to ERB in Java land. However, most framework invented their own view layer thus it's not used that much as one might expect, still it's a pretty useful concept to write "scripted" Java pages since they're compiled to Java classes and usually provide exceptional performance (once compiled). Since one can obtain the Java request and response objects using `env['java.servlet_request']` and `env['java.servlet_response']` in a Rack app deployed to Trinidad it's possible to use those to forward or include to a .jsp page (e.g. using `servlet_request.getRequestDispatcher(path).forward(servlet_request, servlet_response)`).
 
