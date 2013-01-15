@@ -7,7 +7,7 @@ This page tries to describe supported configuration options in a detail.
 
 * [Server Options](#server-options)
 * [Application Options](#application-options)
-* [Configuration Template](#configuration-emplate)
+* [Configuration Template](#configuration-template)
 
 <a name="server-options">
 ## Server Options
