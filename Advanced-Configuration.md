@@ -5,6 +5,11 @@ $ jruby --1.9 -S trinidad --config /etc/default/trinidad/config.yml
 
 This page tries to describe supported configuration options in a detail.
 
+* [Server Options](#server-options)
+* [Application Options](#application-options)
+* [Configuration Template](#configuration-emplate)
+
+<a name="server-options">
 ## Server Options
 
 * **port** - port where Trinidad will run
@@ -14,6 +19,7 @@ This page tries to describe supported configuration options in a detail.
 * **address** - server's host name (localhost by default)
 * **apps_base** - directory where several applications to be run live (in sub-directories)
 
+<a name="application-options">
 ## Application Options
 
 * **environment** - global environment that every deployed Rack (Rails) application will use (unless overiden by the concrete app configuration)
@@ -71,6 +77,7 @@ jruby -S trinidad --apps web_apps
 ```
 and Trinidad will load those three applications using the directory names as context paths following the same rules as before:
 
+<a name="configuration-template">
 ## Configuration Template
 
 this configuration file contains all options that can be set, you can use it as a template but probably you are not going to need all of them:
