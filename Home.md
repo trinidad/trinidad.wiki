@@ -5,7 +5,7 @@ The server works similar to a Ruby web-server such as Mongrel and allows you to 
 * [Advanced Configuration](/trinidad/trinidad/wiki/Advanced-Configuration)
 * [HTTP Connector Configuration](/trinidad/trinidad/wiki/HTTP-Connector)
 * [AJP Connector Configuration](/trinidad/trinidad/wiki/AJP-Configuration)
-* [SSL Connector Configuration](/trinidad/trinidad/wiki/Secure-Socket-Layer-(SSL))
+* [SSL Connector Configuration](/trinidad/trinidad/wiki/Secure-Socket-Layer)
 * [SSL End-To-End Example](/trinidad/trinidad/wiki/SSL-End-To-End-Example)
 * [Java Integration](/trinidad/trinidad/wiki/Java-Integration)
 * [Serving Assets](/trinidad/trinidad/wiki/Serving-Assets)
