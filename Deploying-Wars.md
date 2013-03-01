@@ -34,3 +34,19 @@ As a (Java) web application we're going to use the "Pet Clinic" sample built usi
       root_dir: petclinic-0.1.war # assuming relative to app_base
       context_path: /pet-clinic # http://localhost:3000/pet-clinic
 ```
+* ... and so they lived happily  side-by-side until the universe decided to start over again :
+```
+deploying application from /home/kares/workspace/examples/rails32 as /
+deploying application from /home/kares/workspace/examples/app_base/petclinic-0.1.war as /pet-clinic
+Initializing ProtocolHandler ["http-bio-3000"]
+No Spring WebApplicationInitializer types detected on classpath
+Initializing Spring root WebApplicationContext
+Creation of SecureRandom instance for session ID generation using [SHA1PRNG] took [3,426] milliseconds.
+Initializing Spring FrameworkServlet 'grails'
+jruby 1.6.8 (ruby-1.9.2-p312) (2012-09-18 1772b40) (Java HotSpot(TM) Client VM 1.6.0_37) [linux-i386-java]
+using a shared (threadsafe!) runtime
+Connecting to database specified by database.yml
+Starting ProtocolHandler ["http-bio-3000"]
+Initializing Spring FrameworkServlet 'gsp'
+GSP servlet initialized
+```
