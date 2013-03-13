@@ -42,7 +42,7 @@ The default setup for the `RackServlet` might be changed in Trinidad's configura
   #
   #java_lib: lib/java # directory where libraries packed as jars can be found
   #java_classes: lib/java/classes # directory where compiled java classes can be found
-  rack_serlet:
+  rack_servlet:
     class: org.sample.rack.CustomRackServlet
     mapping: /*
     init_params:
