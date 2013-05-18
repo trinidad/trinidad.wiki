@@ -14,7 +14,7 @@ This page tries to describe supported configuration options in a detail.
 
 * **port** - port where Trinidad will run
 * **http** - options to configure the HTTP connector, see [[HTTP Connector]]
-* **ssl** - options to configure Secure Socket Layer, see [[Secure Socket Layer (SSL)]]
+* **ssl** - options to configure SSL, see [[Secure Socket Layer]]
 * **ajp** - options to configure the AJP connector, see [[AJP Configuration]]
 * **address** - server's host name (localhost by default)
 * **apps_base** - directory where several applications to be run live (in sub-directories)
