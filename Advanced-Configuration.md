@@ -154,7 +154,7 @@ The template is not complete, there's a few more options available on [[Java Int
 
 [[AJP-Configuration]]
 
-[[Secure-Socket-Layer-(SSL)]]
+[[Secure-Socket-Layer]]
 
 [[Java Integration]]
 
