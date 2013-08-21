@@ -28,7 +28,7 @@ You may need to increase the size limit of the permanent generation heap (`jruby
 
 * Try decreasing the per-thread stack size (e.g. to 512KiB, the default is most likely 2MiB). Notice that if the stack size is too small, deep recursion may fail. This happens in practice especially with Bundler.
 
-You might wan to look at JRuby's [Performance Tuning](https://github.com/jruby/jruby/wiki/PerformanceTuning) tips as well.
+You might want to look at JRuby's [Performance Tuning](https://github.com/jruby/jruby/wiki/PerformanceTuning) tips as well.
 
 [Scaling Rails Series](http://railslab.newrelic.com/scaling-rails) provides a good start on scaling Ruby on Rails applications.
 
