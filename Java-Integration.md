@@ -130,7 +130,7 @@ Just like previously with the **rack_servlet** configuration you can tune this a
 
 [JSP](http://en.wikipedia.org/wiki/JavaServer_Pages#Syntax) is a technology similar to ERB in Java land. However, most framework invented their own view layer thus it's not used that much as one might expect, still it's a pretty useful concept to write "scripted" Java pages since they're compiled to Java classes and usually provide exceptional performance (once compiled). Since one can obtain the Java request and response objects using `env['java.servlet_request']` and `env['java.servlet_response']` in a Rack app deployed to Trinidad it's possible to use those to forward or include to a .jsp page (e.g. using `servlet_request.getRequestDispatcher(path).forward(servlet_request, servlet_response)`).
 
-There's even shortcuts provided as a Rack request extensions :
+There's even shortcuts provided as (rack) request extensions :
 
 ```ruby
 request.forward_to('/path/mapped/to/jsp') # forwards to a JSP (or servlet)
