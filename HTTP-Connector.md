@@ -1,6 +1,6 @@
 The HTTP connector is in charge of passing the incoming requests to the Tomcat container. It's properly configured by default but this section describes how we can tweak this default configuration adding or updating parameters.
 
-**WARNING**: Be sure you understand the implications of changing this connector because it can affect your application behaviour and performance. You should **NOT** modify it if you are not familiar with Tomcat administration and management.
+**WARNING**: Be sure you understand the implications of changing this connector's setup because it can affect your application behaviour and performance. You should **NOT** modify it "far" from defaults unless you understand what you're doing. Tuning the server for maximum performance depends on several factors including Java/JRuby option tunings based on your production environment (available memory, number of CPUs).
 
 Into the Trinidad's configuration file we can add a new section to specify the parameters that we want to modify for this connector:
 
