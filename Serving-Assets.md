@@ -36,3 +36,16 @@ However it's not such a great idea to be used on production. We recommend pre-co
   # config.assets.manifest = YOUR_PATH
 ```
 Do not forget to un-comment the `Bundler.require(*Rails.groups(:assets => %w(development test)))` line in your *application.rb* since you won't need your asset dependencies to be loaded with your application ...
+
+### Temporary Fix for 1.4.x
+
+**NOTE:** due internal (Tomcat) changes, latest of Trinidad 1.4 might not serve public assets as expected.
+We did not decide what the best approach would be to "fix" this for Rack/Rails applications, but there's an option to configure that will work with Rails (and most Rack) applications when sub-folders are used for storing (pre-compiled) static files *public/assets*. The following explicit configuration will work :
+```
+  # ...
+  default_servlet:
+    mapping:
+      - /assets/*
+    #init_params:
+    #  debug: 1
+```
