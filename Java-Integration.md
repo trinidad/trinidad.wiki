@@ -158,9 +158,10 @@ Alternatively you can provide servlet init parameters or specify different mappi
 ```
 
 
-**NOTE:** Trinidad does not include a compiler to compile down JSPs into .class files, Ant might be used if it's available or (preferably) Eclipse's ECJ which ships with Tomcat by default (but is not included to keep Trinidad at bare minimum for Rack/Rails) and provides a high performance batch compiler. Just make sure it's available on the Class-Path e.g.
+**NOTE:** Trinidad does not include a compiler to compile down JSPs into .class files, [Ant](http://tomcat.apache.org/tomcat-7.0-doc/jasper-howto.html) might be used if it's available or (preferably) Eclipse's **ECJ** which ships with Tomcat by default (but is not included to keep Trinidad at bare minimum for Rack/Rails) and provides a high performance batch compiler. Just make sure it's available on the Class-Path e.g.
 ```ruby
 gem 'ecj_jar'
 require 'ecj/jar'
 ECJ.load_jar
 ```
+or simply auto-load it with Bundler by declaring `gem 'ecj_jar', require: 'ecj/load_jar'`
