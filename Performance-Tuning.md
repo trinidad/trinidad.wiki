@@ -46,18 +46,15 @@ It's important to understand what `ActiveRecord`'s built-in database connection 
 
 * If you're application is running `threadsafe!` you will most likely need to increase the pool settings under your environment's *database.yml* key or alternatively you can configure an external database pool (and thus remove the pool setting from the configuration).
 
-* If you're not running `threadsafe!` you (most-likely) won't need connection pooling for your runtimes (each runtime has an isolated version of your application code loaded and thus a separate pool as well) - simply comment out the pool setting in your *database.yml* e.g. :
-```yml
+* If you're not running `threadsafe!` you (most-likely) won't need connection pooling for your runtimes (each runtime has an isolated version of your application code loaded and thus a separate pool as well) - simply set the pool setting "low" in your *database.yml* e.g. :
+```yaml
 # ...
 production:
   adapter: mysql
   database: sample
-  encoding: utf8
-  reconnect: false
-  #pool: 5
-  host: localhost
   username: root
-  password:
+  reconnect: false
+  # pool: 5 # default
 ```
 
 * Database connections are best managed externally to your application, as pooling is a domain outside of your application - you only care to get a connection when you need one. There are several advantages to using an external pool over the Rails built-in AR pool :
@@ -66,12 +63,13 @@ production:
  * no need to throw away and rebuild the pool when application gets redeployed (potentially faster redeploys)
  * database connection pools can be shared by multiple apps running within the same process
  * external pools have usually better fine tuning configuration options
-```
+```yaml
 # config/database.yml
 <% if defined? $servlet_context %>
 production:
-  adapter: jdbcpostgresql
+  adapter: postgresql
   jndi: java:/comp/env/jdbc/SampleDB
+  pool: 100 # AR can not be disabled
 <% else %>
 production:
   adapter: postgresql
@@ -79,12 +77,13 @@ production:
   database: sample
   username: sample
   password: secret
-  pool: 5
 <% end %>
 ```
-```
+```yaml
 # config/trinidad.yml
 ---
+  threadsafe: true
+  address: 0.0.0.0
   # ...
   extensions:
     postgresql_dbpool:
@@ -96,7 +95,7 @@ production:
       #maxIdle:   10  # max nodes idles
       #maxWait: 10000 # max nodes waiting
 ```
-```
+```ruby
 # Gemfile
 # ...
 platform :jruby do
