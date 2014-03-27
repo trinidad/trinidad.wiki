@@ -94,7 +94,7 @@ end
 </pre>
 
 
-Simplified recipe assuming you have "trinidad_daemon":http://github.com/calavera/trinidad_daemon and "trinidad_hotdeploy_extension":http://github.com/calavera/trinidad_hotdeploy_extension, based on "Passenger's recipe":http://www.modrails.com/documentation/Users%20guide.html#capistrano:
+Simplified recipe assuming you've generated an **/etc/init.d/trinidad** daemon script (using "trinidad_init_services":https://github.com/trinidad/trinidad_init_services) based on "Passenger's recipe":http://www.modrails.com/documentation/Users%20guide.html#capistrano:
 
 <pre>
 set :application, "myapp"
@@ -110,12 +110,12 @@ role :db,  domain, :primary => true
 
 namespace :deploy do
   task :start, :roles => :app do
-    run "/etc/init.d/trinidad-daemon.sh start"
+    run "/etc/init.d/trinidad start"
     # if trinidad is installed as a service the previous line can be replaced by: run "touch #{current_release}/tmp/restart.txt"
   end
 
   task :stop, :roles => :app do
-    run "/etc/init.d/trinidad-daemon.sh stop" # if trinidad is installed as a service this line can be removed
+    run "/etc/init.d/trinidad stop" # if trinidad is installed as a service this line can be removed
   end
 
   desc "Restart Application"
