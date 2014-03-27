@@ -6,7 +6,9 @@ When you have a lots of requests coming to your Trinidad application, here are s
 
 * Make sure you're using the "server" (`jruby --server -S trinidad`) Java VM (Sun/Oracle/Open JDK). It has more elaborate optimizations and thus reduces long-term CPU load. 
 
-* Increase the number of worker threads (e.g. to 1000, default is 200). If the application reaches this limit too early, the application is slow because new incoming requests would wait for a worker thread to become free. Notice that there are usually about that many worker threads as there are parallel (HTTP) connections. Thus, a connection from a HTTP client which is just idle (e.g. due to HTTP keep alive) most likely consumes a worker thread as well (check [Connector](HTTP-Connector) documentation as well).
+* Increase the number of worker threads (e.g. to 500, default is 200). If the application reaches this limit too early, the application is slow because new incoming requests would wait for a worker thread to become free. Notice that there are usually about that many worker threads as there are parallel (HTTP) connections. Thus, a connection from a HTTP client which is just idle (e.g. due to HTTP keep alive) most likely consumes a worker thread as well (check [Connector](HTTP-Connector) documentation as well).
+
+**NOTE:** do not forget to make sure a DB pool will have enough connections to handle all parallel requests.
 
 * Decrease the time until the (next) HTTP request is expected (e.g. to 15000ms, default is 60000ms). This will reduce the number of idle worker threads waiting for the next HTTP request. Sample *config/trinidad.yml* :
 ```
@@ -14,10 +16,11 @@ http:
   maxThreads: 1000
   connectionTimeout: 15000
 ```
-With a large (>= 1000) worker thread pool you might need to increase the number of file descriptors a single process can handle (e.g. to 16384, the default is often 1024). Each TCP connection consumes a file descriptor, each connection to the database also usually consumes a file descriptor. Using more threads means the server will need more memory as well, here's a sample using 2GiB of memory :
+With a large (>= 1000) worker thread pool you might need to increase the number of file descriptors a single process can handle (e.g. to 16384, the default is often 1024). Each TCP connection consumes a file descriptor, each connection to the database also usually consumes a file descriptor. Using more threads means the server will need more memory as well, here's a sample using 2 GBs of memory :
 ```
-ulimit -n 16384; jruby --server -J-Xmx2048m -J-Xms2048m -J-Xmn512m -J-XX:MaxPermSize=512m -S trinidad -e production --threadsafe --config config/trinidad.yml
+ulimit -n 16384; jruby --server -J-Xmx2048m -J-Xms1024m -J-Xmn512m -J-XX:MaxPermSize=512m -S trinidad -e production --threadsafe --config config/trinidad.yml
 ```
+
 Besides increasing the number of workers (>= 1000) and thus memory as well it's usually better to use 2 (or more) Trinidad server instances and put a proxy (Apache or Nginx) in front of them. This should be fine for most applications (with a cookie or memcached session store) unless you're using Java HTTP sessions, in that case you'll need to setup a cluster to replicate session data.
 
 * Increase the size limit of the Java heap, to the amount of RAM you can afford for the Trinidad process, e.g. 70% of the physical RAM size (setting `jruby -J-Xmx2048m -S trinidad` as seen above).
@@ -26,9 +29,9 @@ Besides increasing the number of workers (>= 1000) and thus memory as well it's 
 
 You may need to increase the size limit of the permanent generation heap (`jruby -J-XX:MaxPermSize=1024m` e.g. to 1-2GiB), especially if you have set compile mode to FORCE, as each Java class and method is stored there, and there may be lots of them if you force compilation.
 
-* Try decreasing the per-thread stack size (e.g. to 512KiB, the default is most likely 2MiB). Notice that if the stack size is too small, deep recursion may fail. This happens in practice especially with Bundler.
+* Try decreasing the per-thread stack size (e.g. to 512 - 1024 kB, the default is most likely 2048 kB). Notice that if the stack size is too small, deep recursion may fail. This happens in practice especially with Bundler.
 
-You might want to look at JRuby's [Performance Tuning](https://github.com/jruby/jruby/wiki/PerformanceTuning) tips as well.
+You might want to look at JRuby's [Performance Tuning](https://github.com/jruby/jruby/wiki/PerformanceTuning) tips and our [JAVA/JRUBY OPTS](https://github.com/trinidad/trinidad/wiki/JOPTS) recommendations as well.
 
 [Scaling Rails Series](http://railslab.newrelic.com/scaling-rails) provides a good start on scaling Ruby on Rails applications.
 
