@@ -28,6 +28,7 @@ The following example details a way to create an SSL certificate and configure T
  - you will also need to obtain CA's public certificate named something like **ca.cer** (this should be available from your CA, or can easily be exported from your browser)
 * create a PKCS12 key-store (in a file named *keys.p12*) for Trinidad
  - there are multiple key-store formats supported, one of which is PKCS12 (default is JKS) :
+
 `openssl pkcs12 -export -in cert.cer -inkey server.key -out keys.p12 -name tomcat -CAfile ca.cer -caname root -chain`
 * configure Trinidad using the key-store we have
  - you will need to setup a configuration file for trinidad e.g. *trinidad.yml* :
