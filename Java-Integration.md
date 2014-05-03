@@ -1,4 +1,4 @@
-Trinidad allows for customizations for some of it's Java parts and defaults.
+Trinidad allows for customizations for some of its Java parts and defaults.
 Since it's built upon [Tomcat 7.x](http://tomcat.apache.org/tomcat-7.0-doc/) a Java Servlet 3.0 Container, the following might require some understanding of at least the [Servlet API](http://www.oracle.com/technetwork/java/index-jsp-135475.html).
 
 <a name="configuration">
