@@ -20,5 +20,3 @@ The server works similar to a Ruby web-server such as Mongrel and allows you to 
   * [Deploy applications with Capistrano](/trinidad/trinidad/wiki/Capistrano)
   * [Trinidad REST API](/trinidad/trinidad/wiki/REST-API)
   * [Available Extensions](/trinidad/trinidad/wiki/Available-Extensions)
-
-[[Testimonials]]
