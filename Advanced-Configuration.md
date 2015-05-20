@@ -36,6 +36,7 @@ This page tries to describe supported configuration options in a detail.
 * **java_classes** - directory where Trinidad will look for compiled Java classes (*lib/java/classes* by default)
 * **default_web_xml** - default *web.xml* JavaEE deployment descriptor that every application will use
 * **reload_strategy** - reload strategy to use (the default strategy "restarts" the application context)
+* **logging** - application specific trinidad logging
 
 ### How to load Java libraries with the application
 
@@ -172,7 +173,11 @@ this configuration file contains all options that can be set, you can use it as 
     foo_app:
       context_path: /foo # this will be the path rather than '/foo_app'
       web_app_dir: /var/www/foo_app # system path where this application is located
-
+    # configure logging for another application
+    logging_app:
+      logging:
+        use_parent_handlers: true # use std out/err
+        file: nil # no file
 ```
 The template is not complete e.g. there's a few more options available on [[Java Integration]].
 
